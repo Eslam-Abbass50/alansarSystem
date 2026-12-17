@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل تشغيل ونظام العمل — الأنصار ERP</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --ink-2: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --brand-900: #0b1120;
+      --brand-800: #1e3a8a;
+      --brand-700: #1d4ed8;
+      --brand-600: #2563eb;
+      --brand-100: #dbeafe;
+      --brand-50: #eff6ff;
+      --teal: #0284c7;
+      --green: #059669;
+      --green-bg: #ecfdf5;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --purple: #7c3aed;
+      --purple-bg: #f5f3ff;
+      --red: #dc2626;
+      --red-bg: #fef2f2;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--brand-800);
+      font-size: 16px;
+    }
+
+    .topbar-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .topbar-links a {
+      text-decoration: none;
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .topbar-links a:hover {
+      background: var(--brand-50);
+      color: var(--brand-700);
+    }
+
+    .btn-print {
+      background: var(--brand-700);
+      color: #ffffff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-print:hover { background: var(--brand-800); }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0b1120 0%, #1e3a8a 58%, #0284c7 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 38px 34px;
+      margin-bottom: 28px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #dbeafe;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 30px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 780px;
+      color: rgba(226, 232, 240, 0.92);
+      font-size: 15.5px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 24px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-size: 20px;
+      color: #ffffff;
+    }
+
+    .hero-stat span {
+      font-size: 12.5px;
+      color: #cbd5e1;
+    }
+
+    /* Section */
+    .section {
+      margin-bottom: 30px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .section-num {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: var(--brand-700);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 21px;
+      color: var(--ink);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    /* Cycle Steps */
+    .cycle-flow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--brand-600);
+      border-radius: var(--radius);
+      padding: 16px;
+      position: relative;
+    }
+
+    .step-card .badge {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      background: var(--brand-50);
+      color: var(--brand-700);
+    }
+
+    .step-card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+
+    .step-card p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .owner-tag {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* Roles */
+    .role-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .role-pill {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .role-card ul {
+      margin: 4px 0 0;
+      padding-right: 18px;
+      font-size: 13.5px;
+      color: var(--ink-2);
+    }
+
+    .role-card li { margin-bottom: 4px; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .yes { color: var(--green); font-weight: 800; }
+    .read { color: var(--amber); font-weight: 700; }
+    .no { color: #94a3b8; }
+
+    /* Stages Strip */
+    .stages-strip {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .stage-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+    }
+
+    .stage-box .st-num {
+      display: inline-flex;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+
+    .stage-box h4 {
+      margin: 0 0 4px;
+      font-size: 14px;
+    }
+
+    .stage-box p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Callout */
+    .callout {
+      border-radius: 12px;
+      padding: 14px 18px;
+      border: 1px solid #bfdbfe;
+      background: var(--brand-50);
+      color: #1e3a8a;
+      font-size: 13.5px;
+    }
+
+    .callout strong { color: #0f172a; }
+
+    .formula-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      margin-top: 8px;
+      direction: rtl;
+    }
+
+    .formula-box code {
+      display: block;
+      margin-top: 4px;
+      color: #7dd3fc;
+      font-family: Consolas, monospace;
+      font-size: 12.5px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media (max-width: 960px) {
+      .hero-stats, .cycle-flow, .grid-4, .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stages-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-stats, .cycle-flow, .grid-4, .grid-3, .stages-strip { grid-template-columns: 1fr; }
+      .hero { padding: 26px 20px; }
+      .hero h1 { font-size: 23px; }
+    }
+
+    @media print {
+      .topbar { display: none; }
+      body { background: #ffffff; }
+      .card, .step-card, .role-card, .stage-box, .table-wrap { box-shadow: none; break-inside: avoid; }
+      .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="topbar-brand">
+      <span>🏭</span>
+      <span>نظام الأنصار ERP — الدليل الشامل للعميل</span>
+    </div>
+    <div class="topbar-links">
+      <a href="#cycle">دورة العمل</a>
+      <a href="#lines">خطوط الإنتاج</a>
+      <a href="#film">الخلطات والخطة</a>
+      <a href="#roles">الأدوار والصلاحيات</a>
+      <a href="#stages">الأقسام الستة</a>
+      <a href="#tools">الهالك والحاسبة والعملاء</a>
+      <button class="btn-print" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- HERO -->
+    <header class="hero">
+      <span class="hero-badge">دليل التشغيل الكامل وسير العمل (Workflow)</span>
+      <h1>نظام الأنصار ERP لإدارة مصانع التغليف المرن والبلاستيك</h1>
+      <p>
+        نظام متكامل يغطي دورة التشغيل الكاملة داخل المصنع بدءاً من تسجيل أمر التشغيل ووضع خلطات الفيلم،
+        مروراً بخطة الإنتاج وصرف الخامات من المخزن، ومتابعة الأقسام الستة (الفيلم، الطباعة، التبطين، السليتر، التقطيع، المخزن)،
+        وصولاً إلى حساب الهالك والأسعار وأرشفة كافة السنوات المالية مع إشعارات لحظية لكل حركة.
+      </p>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <strong>خطان رئيسيان</strong>
+          <span>السنتر (CENTER) + الأستاك/الأرشيف</span>
+        </div>
+        <div class="hero-stat">
+          <strong>4 أدوار إدارية</strong>
+          <span>صلاحيات مخصصة لكل مسؤول</span>
+        </div>
+        <div class="hero-stat">
+          <strong>6 أقسام تشغيل</strong>
+          <span>تتبع لحظي للإنتاج والهالك</span>
+        </div>
+        <div class="hero-stat">
+          <strong>إشعارات فورية</strong>
+          <span>تنبيه للجميع وفتح للمصرح لهم فقط</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 1: FULL WORKFLOW CYCLE -->
+    <section class="section" id="cycle">
+      <div class="section-head">
+        <span class="section-num">1</span>
+        <h2>دورة العمل الكاملة داخل النظام (The Complete Cycle)</h2>
+      </div>
+
+      <div class="cycle-flow">
+        <div class="step-card" style="border-top-color: #1e3a8a;">
+          <span class="badge">الخطوة 1</span>
+          <h3>إنشاء أو نسخ الأمر</h3>
+          <p>إدخال طلبية جديدة على <strong>خط السنتر</strong> أو <strong>خط الأستاك (الأرشيف)</strong> أو نسخ مواصفات أمر سابق بضغطة واحدة مع إمكانية التعديل والحذف.</p>
+          <div class="owner-tag">المسؤول: مدير عام المصنع / مدير الإنتاج</div>
+        </div>
+
+        <div class="step-card" style="border-top-color: #2563eb;">
+          <span class="badge">الخطوة 2</span>
+          <h3>اعتماد خلطة الفيلم</h3>
+          <p>يضع <strong>مدير عام المصنع</strong> الخلطة المعتمدة لكل طلبية (طبقات: خارجي / وسط / داخلي، الباتشات، نسب التغذية، وأوزان الخامات) في أرشيف الخلطات.</p>
+          <div class="owner-tag">المسؤول: مدير عام المصنع فقط</div>
+        </div>
+
+        <div class="step-card" style="border-top-color: #0284c7;">
+          <span class="badge">الخطوة 3</span>
+          <h3>جدولة خطة الفيلم</h3>
+          <p>يدرج <strong>مدير الإنتاج</strong> الطلبيات في خطة الفيلم ويحدد الماكينة والأولوية ويربطها بالخلطة المعتمدة الجاهزة للتنفيذ.</p>
+          <div class="owner-tag">المسؤول: مدير الإنتاج / المدير العام</div>
+        </div>
+
+        <div class="step-card" style="border-top-color: #d97706;">
+          <span class="badge">الخطوة 4</span>
+          <h3>صرف الخامات من المخزن</h3>
+          <p>يطلع <strong>مدير المخزن</strong> على خطة الفيلم ومواصفات الأمر ويسجل أذون صرف الخامات (الاسم، الكمية كجم، النوع، المستلم، أمين المخزن).</p>
+          <div class="owner-tag">المسؤول: مدير المخزن / الإدارة</div>
+        </div>
+
+        <div class="step-card" style="border-top-color: #7c3aed;">
+          <span class="badge">الخطوة 5</span>
+          <h3>التشغيل في الأقسام</h3>
+          <p>تسجيل الورديات والبكرات وأوزان القائم والكور والصافي والهالك عبر مراحل: الفيلم، الطباعة، التبطين، السليتر، والتقطيع.</p>
+          <div class="owner-tag">المسؤول: مدير الإنتاج / مدير الجودة</div>
+        </div>
+
+        <div class="step-card" style="border-top-color: #059669;">
+          <span class="badge">الخطوة 6</span>
+          <h3>مراقبة الجودة والهالك</h3>
+          <p>فحص وزن العينة والسمك والطول، ومطابقة الكمية المطلوبة بالإنتاج الفعلي وتفصيل الهالك لكل قسم لمعرفة العجز أو الزيادة.</p>
+          <div class="owner-tag">المسؤول: مدير الجودة / مدير الإنتاج</div>
+        </div>
+
+        <div class="step-card" style="border-top-color: #0f172a;">
+          <span class="badge">الخطوة 7</span>
+          <h3>استلام المنتج النهائي</h3>
+          <p>استلام المنتج النهائي في المخزن (وزن قائم وصافي، وزن الشيكارة/الكرتونة، وأذون التسليم والتحميل) وخصم الكور.</p>
+          <div class="owner-tag">المسؤول: مدير المخزن</div>
+        </div>
+
+        <div class="step-card" style="border-top-color: #dc2626;">
+          <span class="badge">الخطوة 8</span>
+          <h3>التسعير والتنبيهات والأرشفة</h3>
+          <p>تحديد حالة الأمر (انتظار / تنفيذ / مكتمل)، طباعة بطاقات الأقسام، متابعة الأسعار (للمدير العام)، وإرسال إشعار فوري بكل حركة.</p>
+          <div class="owner-tag">تغطية شاملة + إشعارات لحظية</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: PRODUCTION LINES -->
+    <section class="section" id="lines">
+      <div class="section-head">
+        <span class="section-num">2</span>
+        <h2>خطوط الإنتاج وإدارة الأوامر</h2>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top: 0; color: var(--brand-800);">1. خط السنتر (CENTER)</h3>
+          <p style="font-size: 14px; color: var(--ink-2);">
+            مخصص لأوامر خط السنتر (مثل أكواد <code>A616</code> وما يماثلها من شيتات <code>O.W.CENTER</code>).
+          </p>
+          <ul style="font-size: 13.5px; color: var(--ink-2); padding-right: 18px; margin-bottom: 0;">
+            <li>تسجيل كامل بيانات العميل، حالة الطلبية (جديدة / تشغيل / متكررة)، والاستعجال.</li>
+            <li>المواصفات الكاملة للفيلم، الطباعة، التبطين (خامة 1 و2 + الصمغ والريزن)، السليتر، والتقطيع.</li>
+            <li>جدول صرف الخامات من المخزن مباشرة داخل صفحة الأمر.</li>
+            <li>مؤشر نسبة الإنجاز اللحظي + سجل ورديات الأقسام + طباعة بطاقات الأقسام.</li>
+            <li>عمليات كاملة: <strong>إنشاء، عرض، نسخ، تعديل، وحذف (بتأكيد أمني)</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0; color: var(--teal);">2. خط الأستاك (الأرشيف السنوي)</h3>
+          <p style="font-size: 14px; color: var(--ink-2);">
+            يمثل <strong>خط الأستاك (STACK)</strong> في صورة السجل السنوي المتسلسل لكل السنوات المالية (2014 – 2026 وما يليها).
+          </p>
+          <ul style="font-size: 13.5px; color: var(--ink-2); padding-right: 18px; margin-bottom: 0;">
+            <li>تصفح وفلاتر متقدمة حسب السنة المالية، العميل، نوع الخامة، المقاس، أو رقم الأمر.</li>
+            <li>إنشاء أمر جديد باختيار العميل أولاً ثم اختيار أمر سابق لنسخ مواصفاته أو البدء من الصفر.</li>
+            <li>ترقيم تلقائي متسلسل لكل سنة مالية عند إضافة أي أمر جديد.</li>
+            <li>طباعة بطاقة تشغيل خط الأستاك + تعديل كامل للبيانات + حذف مع تأكيد.</li>
+            <li>الربط التلقائي بالبحث السريع أعلى الشاشة (VLOOKUP) في أي قسم أو خطة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout" style="margin-top: 14px;">
+        <strong>💡 ميزة البحث السريع (VLOOKUP) أعلى الشاشة:</strong>
+        بمجرد كتابة رقم الأمر (أستاك) أو كود الأمر (مثل <code>A616</code> للسنتر) في شريط البحث العلوي أو داخل خطة الفيلم أو الأقسام أو الهالك، يجلب النظام جميع بيانات العميل والصنف والمواصفات تلقائياً.
+      </div>
+    </section>
+
+    <!-- SECTION 3: FILM RECIPES & FILM PLAN -->
+    <section class="section" id="film">
+      <div class="section-head">
+        <span class="section-num">3</span>
+        <h2>منظومة خلطات الفيلم وخطة الفيلم (الربط الإداري)</h2>
+      </div>
+
+      <div class="grid-3">
+        <div class="card" style="border-right: 4px solid var(--brand-800);">
+          <h3 style="margin-top: 0;">أرشيف خلطات الفيلم</h3>
+          <p style="font-size: 13px; color: var(--amber); font-weight: 700;">🔒 صلاحية حصرية: مدير عام المصنع</p>
+          <p style="font-size: 13.5px; color: var(--ink-2);">
+            يحتفظ المدير العام بأرشيف كامل لخلطات الفيلم لكل طلبية ويمكنه الإضافة أو التعديل في أي وقت مع تسجيل سجل تاريخي للتغييرات:
+          </p>
+          <ul style="font-size: 13px; color: var(--ink-2); padding-right: 18px; margin-bottom: 0;">
+            <li><strong>الطبقة الخارجية (Outer):</strong> الخلطة، الباتشات، ونسبة التغذية.</li>
+            <li><strong>طبقة الوسط (Mid):</strong> الخلطة، الباتشات، ونسبة التغذية.</li>
+            <li><strong>الطبقة الداخلية (Inner):</strong> الخلطة، الباتشات، ونسبة التغذية.</li>
+            <li>أوزان الخامات التفصيلية وحالة الاعتماد + زر مزامنة من الأوامر والأرشيف.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-right: 4px solid var(--teal);">
+          <h3 style="margin-top: 0;">خطة الفيلم</h3>
+          <p style="font-size: 13px; color: var(--teal); font-weight: 700;">⚙️ الإدارة: مدير الإنتاج (والمدير العام)</p>
+          <p style="font-size: 13.5px; color: var(--ink-2);">
+            يقوم مدير الإنتاج بترتيب أولوية التشغيل على ماكينات الفيلم وربط كل بند بالخلطة المعتمدة:
+          </p>
+          <ul style="font-size: 13px; color: var(--ink-2); padding-right: 18px; margin-bottom: 0;">
+            <li>سحب بيانات الطلبية تلقائياً برقم الأمر (العميل، الصنف، الكمية، الخامة، اللون، العرض).</li>
+            <li>اختيار <strong>الخلطة المعتمدة</strong> من أرشيف مدير عام المصنع لتظهر تفاصيل الطبقات الـ 3 بالخطة.</li>
+            <li>تحديد كود الماكينة، الأولوية، علامة الاستعجال، وحالة التنفيذ (مجدول / جاري / منتهي / معلق).</li>
+          </ul>
+        </div>
+
+        <div class="card" style="border-right: 4px solid var(--amber);">
+          <h3 style="margin-top: 0;">متابعة المخزن للخطة</h3>
+          <p style="font-size: 13px; color: var(--amber); font-weight: 700;">👁️ عرض للقراءة: مدير المخزن</p>
+          <p style="font-size: 13.5px; color: var(--ink-2);">
+            يرى مدير المخزن خطة الفيلم والخلطة المختارة لكل طلبية للقراءة فقط حتى يتمكن من:
+          </p>
+          <ul style="font-size: 13px; color: var(--ink-2); padding-right: 18px; margin-bottom: 0;">
+            <li>تجهيز الخامات المطلوبة لكل ماكينة مسبقاً حسب نسب الباتشات وأوزان الخامات.</li>
+            <li>منع أي تعديل غير مصرح به على الخطة أو الخلطات.</li>
+            <li>تسجيل صرف الخامات الفعلي على الأمر من صفحة الأمر أو شاشة المخزن.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ROLES & PERMISSIONS -->
+    <section class="section" id="roles">
+      <div class="section-head">
+        <span class="section-num">4</span>
+        <h2>الأدوار الوظيفية ومصفوفة الصلاحيات</h2>
+      </div>
+
+      <div class="grid-4" style="margin-bottom: 16px;">
+        <div class="role-card">
+          <span class="role-pill" style="background: #1e3a8a;">مدير عام المصنع</span>
+          <strong style="font-size: 14px;">صلاحيات شاملة 100%</strong>
+          <ul>
+            <li>يظهر له كل النظام بالكامل.</li>
+            <li>وضع وتعديل واعتماد أرشيف خلطات الفيلم.</li>
+            <li>إنشاء وتعديل وحذف الأوامر والأسعار والمدراء.</li>
+            <li>استيراد بيانات الإكسل ومراقبة كافة التقارير.</li>
+          </ul>
+        </div>
+
+        <div class="role-card">
+          <span class="role-pill" style="background: #0284c7;">مدير الإنتاج</span>
+          <strong style="font-size: 14px;">التشغيل والتخطيط</strong>
+          <ul>
+            <li>إدارة أوامر السنتر والأستاك (إنشاء، نسخ، تعديل، حذف).</li>
+            <li>وضع خطة الفيلم واختيار الخلطات المعتمدة.</li>
+            <li>الاطلاع على أرشيف الخلطات (قراءة فقط).</li>
+            <li>متابعة الأقسام الإنتاجية ومعرفة الهالك.</li>
+          </ul>
+        </div>
+
+        <div class="role-card">
+          <span class="role-pill" style="background: #059669;">مدير الجودة</span>
+          <strong style="font-size: 14px;">الفحص والهالك</strong>
+          <ul>
+            <li>استعراض أوامر التشغيل والمواصفات.</li>
+            <li>متابعة شاشات الأقسام وتسجيل ملاحظات الجودة.</li>
+            <li>إدارة ومراجعة سجل الهالك والعجز/الزيادة.</li>
+            <li>استخدام الحاسبة الهندسية (الوزن والسمك والرول) والعملاء.</li>
+          </ul>
+        </div>
+
+        <div class="role-card">
+          <span class="role-pill" style="background: #d97706;">مدير المخزن</span>
+          <strong style="font-size: 14px;">الخامات والمنتج التام</strong>
+          <ul>
+            <li>الاطلاع على الأوامر وخطة الفيلم (قراءة فقط لتجهيز الخامات).</li>
+            <li>صرف الخامات للإنتاج على أوامر التشغيل.</li>
+            <li>استلام المنتج النهائي والتحميل في شاشة قسم المخزن.</li>
+            <li>متابعة سجلات سحب العملاء وخصومات الكور.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>الشاشة / الصلاحية</th>
+              <th>مدير عام المصنع</th>
+              <th>مدير الإنتاج</th>
+              <th>مدير الجودة</th>
+              <th>مدير المخزن</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>لوحة القيادة والتحليلات</td>
+              <td class="yes">كامل</td>
+              <td class="yes">كامل</td>
+              <td class="yes">كامل</td>
+              <td class="yes">كامل</td>
+            </tr>
+            <tr>
+              <td>خط السنتر وخط الأستاك (الأرشيف)</td>
+              <td class="yes">إدارة كاملة (تعديل/حذف)</td>
+              <td class="yes">إدارة كاملة (تعديل/حذف)</td>
+              <td class="read">عرض وطباعة</td>
+              <td class="read">عرض وصرف خامات</td>
+            </tr>
+            <tr>
+              <td>أرشيف خلطات الفيلم</td>
+              <td class="yes">وضع وتعديل واعتماد</td>
+              <td class="read">اطلاع فقط</td>
+              <td class="no">— غير متاح —</td>
+              <td class="no">— غير متاح —</td>
+            </tr>
+            <tr>
+              <td>خطة الفيلم</td>
+              <td class="yes">إدارة كاملة</td>
+              <td class="yes">إدارة واختيار الخلطة</td>
+              <td class="no">— غير متاح —</td>
+              <td class="read">اطلاع للتجهيز</td>
+            </tr>
+            <tr>
+              <td>شاشات الأقسام الستة والمخزن</td>
+              <td class="yes">الأقسام الستة</td>
+              <td class="yes">الأقسام الستة</td>
+              <td class="yes">الأقسام الستة</td>
+              <td class="yes">شاشة قسم المخزن</td>
+            </tr>
+            <tr>
+              <td>معرفة الهالك والعجز والزيادة</td>
+              <td class="yes">كامل</td>
+              <td class="yes">كامل</td>
+              <td class="yes">كامل</td>
+              <td class="no">— غير متاح —</td>
+            </tr>
+            <tr>
+              <td>حاسبة وزن العينة والسمك والرول</td>
+              <td class="yes">كامل</td>
+              <td class="no">— غير متاح —</td>
+              <td class="yes">كامل</td>
+              <td class="no">— غير متاح —</td>
+            </tr>
+            <tr>
+              <td>العملاء وسجلات السحب</td>
+              <td class="yes">كامل</td>
+              <td class="no">— غير متاح —</td>
+              <td class="yes">كامل</td>
+              <td class="yes">كامل</td>
+            </tr>
+            <tr>
+              <td>معرفة الأسعار + استيراد الإكسل + المدراء</td>
+              <td class="yes">حصري للمدير العام</td>
+              <td class="no">— غير متاح —</td>
+              <td class="no">— غير متاح —</td>
+              <td class="no">— غير متاح —</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 5: 6 DEPARTMENTS & NOTIFICATIONS -->
+    <section class="section" id="stages">
+      <div class="section-head">
+        <span class="section-num">5</span>
+        <h2>شاشات الأقسام الستة ونظام الإشعارات الفورية</h2>
+      </div>
+
+      <div class="stages-strip" style="margin-bottom: 16px;">
+        <div class="stage-box">
+          <span class="st-num" style="background: #2563eb;">1</span>
+          <h4>قسم الفيلم</h4>
+          <p>البثق، أوزان البكر والكور، الخلطة المعدلة، والتسليم للأقسام</p>
+        </div>
+        <div class="stage-box">
+          <span class="st-num" style="background: #7c3aed;">2</span>
+          <h4>قسم الطباعة</h4>
+          <p>الرصيد المستلم، البكر، الأحبار المستخدمة، وهالك الفيلم والطباعة</p>
+        </div>
+        <div class="stage-box">
+          <span class="st-num" style="background: #0891b2;">3</span>
+          <h4>قسم التبطين</h4>
+          <p>بكر التبطين والمطبوع، استلام الخامات، وهالك 4 مراحل</p>
+        </div>
+        <div class="stage-box">
+          <span class="st-num" style="background: #d97706;">4</span>
+          <h4>قسم السليتر</h4>
+          <p>الرصيد المستلم، وزن 5 بكرات، وهالك الفيلم والطباعة والسليتر والتعريش</p>
+        </div>
+        <div class="stage-box">
+          <span class="st-num" style="background: #059669;">5</span>
+          <h4>قسم التقطيع</h4>
+          <p>وزن الشيكارة، العدد، وزن الغلافة، وتسليم الكور أو البكر</p>
+        </div>
+        <div class="stage-box">
+          <span class="st-num" style="background: #0f172a;">6</span>
+          <h4>قسم المخزن</h4>
+          <p>استلام المنتج النهائي والتحميل، الوزن قائم/صافي، وأرقام الأذون</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top: 0;">🔔 نظام الإشعارات الفورية الذكي (Real-Time Activity Notifications)</h3>
+        <p style="font-size: 14px; color: var(--ink-2); margin-bottom: 8px;">
+          أي حركة أو إجراء يتم داخل النظام (إضافة أمر، تعديل، حذف، تغيير حالة، تسجيل وردية، تعديل خلطة فيلم، إضافة في خطة الفيلم، تسجيل هالك، صرف مخزن، استيراد إكسل، أو إضافة عميل/مستخدم) يرسل تنبيهاً لحظياً إلى جرس الإشعارات لجميع المستخدمين المتصلين:
+        </p>
+        <ul style="font-size: 13.5px; color: var(--ink-2); padding-right: 18px; margin-bottom: 0;">
+          <li><strong>الشفافية للجميع:</strong> يظهر اسم المستخدم ودوره ونوع الإجراء والطلب المرتبط للجميع في شريط الإشعارات.</li>
+          <li><strong>الحماية بالصلاحيات:</strong> عند الضغط على الإشعار، يفتح الرابط تلقائياً فقط لمن يملك صلاحية تلك الشاشة؛ أما غير المصرح له فيظهر له تنبيه واضح بأن الشاشة مخصصة لصلاحية أخرى.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 6: TOOLS (WASTE, CALCULATORS, CUSTOMERS, PRICING, IMPORT) -->
+    <section class="section" id="tools">
+      <div class="section-head">
+        <span class="section-num">6</span>
+        <h2>الأدوات التحليلية والمالية وربط الإكسل</h2>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 16px;">
+        <div class="card">
+          <h3 style="margin-top: 0;">♻️ معرفة الهالك والعجز والزيادة</h3>
+          <p style="font-size: 13.5px; color: var(--ink-2); margin-bottom: 8px;">
+            حساب تلقائي لإجمالي الهالك عبر كل الأقسام (فيلم، طباعة أستاك، تقطيع، سليتر، سنتر، تبطين) ومقارنة الكمية المطلوبة بالإنتاج الفعلي:
+          </p>
+          <ul style="font-size: 13px; color: var(--ink-2); padding-right: 18px; margin-bottom: 0;">
+            <li>احتساب نسبة الهالك المئوية لكل أمر ولكل قسم.</li>
+            <li>تحديد حالة التنفيذ آلياً: <strong>زيادة / عجز / مطابق</strong> للكمية المطلوبة.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0;">👥 العملاء وسجلات السحب (3 تبويبات)</h3>
+          <ul style="font-size: 13.5px; color: var(--ink-2); padding-right: 18px; margin-bottom: 0;">
+            <li><strong>العملاء المعتمدون (الاسم الصحيح):</strong> كود المرجع، الاسم التجاري، اسم الفاتورة القانوني، العنوان، المندوب، وملاحظة خصم الكور الافتراضية.</li>
+            <li><strong>عملاء خط الأستاك:</strong> استعراض كل أوامر أي عميل عبر السنوات المالية.</li>
+            <li><strong>سجلات السحب (Sheet2):</strong> متابعة مسحوبات العميل والكميات المسحوبة ورقم الوردية والخلطة.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="margin-top: 0;">📐 الحاسبة الهندسية (وزن العينة والسمك والرول)</h3>
+          <p style="font-size: 13px; color: var(--ink-2); margin-bottom: 6px;">
+            تدعم كثافات الخامات القياسية: لو (0.92)، هاي (0.95)، شرنك (0.92)، هيفي (0.92)، BOPP/CPP (0.91)، PET (1.38)، نايلون PA (1.15).
+          </p>
+          <div class="formula-box">
+            1. وزن الكيس (جم) وعدد الأكياس في الكيلو:
+            <code>(العرض × الطول × السمك × الكثافة × عدد الطبقات) ÷ 10,000</code>
+          </div>
+          <div class="formula-box">
+            2. حساب السمك العكسي بالميكرون:
+            <code>(وزن العينة × 10,000) ÷ (العرض × الطول × الكثافة × الطبقات)</code>
+          </div>
+          <div class="formula-box">
+            3. طول الرول بالمتر:
+            <code>(صافي الوزن كجم × 1,000,000) ÷ (العرض مم × السمك × الكثافة)</code>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-top: 0;">💰 معرفة الأسعار + 📥 مركز استيراد الإكسل</h3>
+          <ul style="font-size: 13.5px; color: var(--ink-2); padding-right: 18px; margin-bottom: 0;">
+            <li><strong>معرفة الأسعار (حصري لمدير عام المصنع):</strong> مقارنة أسعار الأستاك والسنتر، نوع الإذن (فاتورة / عادي)، عدد الألوان، والمندوب.</li>
+            <li><strong>مركز استيراد الإكسل:</strong> استيراد ورفع ملفات الإكسل (مثل شيت السنوات للأستاك، شيتات السنتر، والعملاء المعتمدين) مع معاينة الشيتات قبل التحديث الفعلي في قاعدة البيانات.</li>
+            <li><strong>إدارة المدراء والصلاحيات:</strong> إنشاء وتعديل حسابات المدراء الـ 4 وتعيين الدور المناسب لكل مستخدم.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      نظام الأنصار ERP — وثيقة تعريفية لسير العمل والدورة التشغيلية الكاملة بالمصنع
+    </footer>
+
+  </div>
+</body>
+</html>
