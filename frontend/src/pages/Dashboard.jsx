@@ -253,9 +253,9 @@ export default function Dashboard() {
             )}
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '8px 0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 20, padding: '8px 0', flexWrap: 'wrap' }}>
             <ProgressRing percent={completionRate} size={86} stroke={8} color="var(--brand-600)" label="إنجاز" />
-            <div style={{ flex: 1 }}>
+            <div style={{ flex: '1 1 160px', minWidth: 0 }}>
               <div className="text-muted" style={{ fontSize: 12 }}>الأوامر المكتملة</div>
               <div className="tabular-nums" style={{ fontSize: 22, fontWeight: 800, color: 'var(--success)' }}>
                 <AnimatedNumber value={s.completed || 0} /> <span style={{ fontSize: 12.5, color: 'var(--text-muted)' }}>من {s.total_orders || 0}</span>
@@ -272,7 +272,7 @@ export default function Dashboard() {
             </div>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 8 }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: 8, marginTop: 8 }}>
             {(role === 'FACTORY_GM' || role === 'QUALITY_MANAGER') && (
               <Link to="/calculators" className="btn-secondary btn-sm" style={{ justifyContent: 'center' }}>
                 <Icons.Calculator size={14} />

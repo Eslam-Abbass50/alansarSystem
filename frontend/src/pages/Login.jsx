@@ -148,15 +148,8 @@ export default function Login() {
       </div>
 
       {/* Left (RTL): Form Panel */}
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          padding: '32px 24px',
-        }}
-      >
-        <div className="card" style={{ width: '100%', maxWidth: 420, padding: '34px 30px' }}>
+      <div className="login-form-wrap">
+        <div className="card login-form-card">
           <div style={{ marginBottom: 28 }}>
             <div
               style={{

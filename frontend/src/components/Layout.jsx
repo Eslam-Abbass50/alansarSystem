@@ -238,47 +238,40 @@ export default function Layout() {
       </aside>
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-        <header
-          style={{
-            background: 'var(--bg-card)', borderBottom: '1px solid var(--border)',
-            padding: '10px 22px', display: 'flex', alignItems: 'center',
-            justifyContent: 'space-between', gap: 12, position: 'sticky', top: 0, zIndex: 50,
-            boxShadow: 'var(--shadow-xs)',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <header className="app-header">
+          <div className="header-brand-wrap">
             <button
               onClick={() => setSidebarOpen((s) => !s)}
               className="btn-ghost btn-icon"
               aria-label="تبديل القائمة الجانبية"
-              style={{ border: '1px solid var(--border)' }}
+              style={{ border: '1px solid var(--border)', flexShrink: 0 }}
             >
               <Icons.Menu size={18} />
             </button>
-            <div>
+            <div className="header-title-box">
               <div style={{ fontSize: 11, color: 'var(--text-muted)', fontWeight: 500 }}>
                 الأنصار ERP • {roleLabel}
               </div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--text-primary)' }}>
+              <div className="page-title-text">
                 {pageTitle}
               </div>
             </div>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <form onSubmit={handleQuickLookup} style={{ position: 'relative', display: 'flex', alignItems: 'center', gap: 6 }}>
-              <div className="input-with-icon" style={{ width: 210 }}>
-                <span className="input-icon"><Icons.Search size={14} /></span>
-                <input
-                  value={quickCode}
-                  onChange={(e) => setQuickCode(e.target.value)}
-                  placeholder="انتقال سريع برقم الأمر..."
-                  style={{ padding: '7px 32px 7px 10px', fontSize: 12.5, borderRadius: 999, background: 'var(--bg-subtle)' }}
-                />
-              </div>
-              {lookupError && <span style={{ fontSize: 11.5, color: 'var(--danger)', fontWeight: 700 }}>{lookupError}</span>}
-            </form>
+          <form onSubmit={handleQuickLookup} className="header-lookup">
+            <div className="input-with-icon header-lookup-input">
+              <span className="input-icon"><Icons.Search size={14} /></span>
+              <input
+                value={quickCode}
+                onChange={(e) => setQuickCode(e.target.value)}
+                placeholder="انتقال سريع برقم الأمر..."
+                style={{ padding: '7px 32px 7px 10px', fontSize: 12.5, borderRadius: 999, background: 'var(--bg-subtle)' }}
+              />
+            </div>
+            {lookupError && <span style={{ fontSize: 11.5, color: 'var(--danger)', fontWeight: 700, whiteSpace: 'nowrap' }}>{lookupError}</span>}
+          </form>
 
+          <div className="header-actions">
             <NotificationBell />
 
             <button
@@ -293,19 +286,19 @@ export default function Layout() {
             <div ref={menuRef} style={{ position: 'relative' }}>
               <button
                 onClick={() => setUserMenuOpen((s) => !s)}
-                style={{ background: 'transparent', display: 'flex', alignItems: 'center', gap: 8, padding: '4px 8px', borderRadius: 10 }}
+                style={{ background: 'transparent', display: 'flex', alignItems: 'center', gap: 8, padding: '4px 6px', borderRadius: 10 }}
               >
                 <div
                   style={{
                     width: 34, height: 34, borderRadius: 10,
                     background: 'linear-gradient(135deg, var(--brand-600), var(--brand-800))',
                     color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 12, fontWeight: 800,
+                    fontSize: 12, fontWeight: 800, flexShrink: 0,
                   }}
                 >
                   {initials}
                 </div>
-                <div style={{ textAlign: 'right', lineHeight: 1.2 }}>
+                <div className="header-user-info" style={{ textAlign: 'right', lineHeight: 1.2 }}>
                   <div style={{ fontSize: 12.5, fontWeight: 700, color: 'var(--text-primary)' }}>
                     {user?.full_name || user?.username}
                   </div>
@@ -347,7 +340,7 @@ export default function Layout() {
           </div>
         </header>
 
-        <main style={{ flex: 1, padding: '22px', overflowX: 'hidden' }}>
+        <main className="app-main">
           <div key={location.pathname} className="container fade-in">
             <Outlet />
           </div>

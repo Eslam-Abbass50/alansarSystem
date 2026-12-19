@@ -215,7 +215,7 @@ export default function WasteTrackerPage() {
           </div>
 
           <div className="flex-between">
-            <input style={{ maxWidth: 420 }} placeholder="ملاحظات..." value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
+            <input style={{ flex: '1 1 240px', maxWidth: 460 }} placeholder="ملاحظات..." value={form.notes} onChange={(e) => setForm({ ...form, notes: e.target.value })} />
             <button type="submit" className="btn"><Icons.Save size={16} /><span>حفظ سجل الهالك</span></button>
           </div>
         </form>
@@ -223,8 +223,8 @@ export default function WasteTrackerPage() {
 
       {/* Search */}
       <div className="card mb-4">
-        <div style={{ display: 'flex', gap: 10 }}>
-          <div className="input-with-icon" style={{ flex: 1 }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div className="input-with-icon" style={{ flex: '1 1 220px' }}>
             <span className="input-icon"><Icons.Search size={16} /></span>
             <input placeholder="ابحث برقم الأمر أو العميل أو الطلبية..." value={search} onChange={(e) => setSearch(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && load(search)} />
           </div>

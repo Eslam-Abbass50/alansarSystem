@@ -251,8 +251,8 @@ export default function DepartmentsBoard() {
 
       {/* Search */}
       <div className="card mb-4">
-        <div style={{ display: 'flex', gap: 10 }}>
-          <div className="input-with-icon" style={{ flex: 1 }}>
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <div className="input-with-icon" style={{ flex: '1 1 220px' }}>
             <span className="input-icon"><Icons.Search size={16} /></span>
             <input
               placeholder="ابحث برقم الأمر، المشغل، الماكينة، رقم البكرة (Lot) أو رقم الإذن..."

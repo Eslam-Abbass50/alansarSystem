@@ -43,7 +43,7 @@ export default function OrderPrintCards() {
   const customerName = order.customer_id?.trade_name || order.customer_name_snapshot || '—';
 
   return (
-    <div style={{ padding: 24, background: 'var(--bg-secondary)', minHeight: '100vh' }}>
+    <div className="print-page-wrap">
       {/* Top Toolbar */}
       <div className="no-print flex-between mb-4" style={{ maxWidth: 1120, margin: '0 auto 16px' }}>
         <Link to={isCenter ? `/center/${order.id}` : `/orders/${order.id}`}>
@@ -83,7 +83,7 @@ export default function OrderPrintCards() {
         }}
       >
         {/* Header */}
-        <div style={{ background: 'linear-gradient(135deg, #0f172a, #1e3a8a)', color: '#ffffff', padding: '18px 26px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div className="print-card-header" style={{ background: 'linear-gradient(135deg, #0f172a, #1e3a8a)', color: '#ffffff' }}>
           <div>
             <h2 style={{ color: '#ffffff', margin: 0, fontSize: 20 }}>الأنصار للبلاستيك — بطاقة أمر تشغيل</h2>
             <div style={{ fontSize: 11.5, color: '#bfdbfe', marginTop: 3 }}>
@@ -100,7 +100,7 @@ export default function OrderPrintCards() {
         </div>
 
         {/* Common Header Strip */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', borderBottom: '2px solid #cbd5e1', background: '#f8fafc' }}>
+        <div className="print-grid-4" style={{ borderBottom: '2px solid #cbd5e1', background: '#f8fafc' }}>
           <CellBox label="تاريخ الطلبية" value={fmtDate(order.order_date)} />
           <CellBox label="تاريخ التسليم" value={order.delivery_date ? fmtDate(order.delivery_date) : (order.delivery_status_text || '—')} />
           <CellBox label="اسم العميل" value={customerName} />
@@ -111,11 +111,11 @@ export default function OrderPrintCards() {
           <CellBox label="معد التقرير" value={order.prepared_by_name || order.prepared_by_code || '—'} />
         </div>
 
-        <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="print-card-body" style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
           {/* FILM SECTION */}
           {(activeCard === 'ALL' || activeCard === 'FILM') && (
             <PrintBox title="قسم الفيلم (البثق)" color="#1d4ed8">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              <div className="print-grid-3">
                 <KV k="كمية البولي إيثيلين" v={f.pe_qty_kg ? `${f.pe_qty_kg} كجم` : f.pe_qty_text} />
                 <KV k="نوع المنتج" v={f.material_type} />
                 <KV k="العرض" v={f.width_spec} />
@@ -126,7 +126,7 @@ export default function OrderPrintCards() {
                 <KV k="الطول المتري" v={f.target_meters ? `${f.target_meters} م` : ''} />
                 <KV k="وزن الرول / الكور" v={`${f.film_roll_weight || '—'} / ${f.film_core_weight || '—'}`} />
               </div>
-              <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px dashed #cbd5e1', display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              <div className="print-grid-3" style={{ marginTop: 8, paddingTop: 8, borderTop: '1px dashed #cbd5e1' }}>
                 <KV k="خارجي" v={`${f.outer_recipe || '—'} (خلطات: ${f.outer_batches || '0'} | دفع: ${f.outer_feed_ratio || '0'})`} />
                 <KV k="وسط" v={`${f.mid_recipe || '—'} (خلطات: ${f.mid_batches || '0'} | دفع: ${f.mid_feed_ratio || '0'})`} />
                 <KV k="داخلي" v={`${f.inner_recipe || '—'} (خلطات: ${f.inner_batches || '0'} | دفع: ${f.inner_feed_ratio || '0'})`} />
@@ -142,7 +142,7 @@ export default function OrderPrintCards() {
           {/* PRINT SECTION */}
           {(activeCard === 'ALL' || activeCard === 'PRINT') && (
             <PrintBox title="قسم الطباعة" color="#6d28d9">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              <div className="print-grid-3">
                 <KV k="عدد الألوان" v={p.colors_count_text || p.colors_count} />
                 <KV k="ألوان الطباعة" v={p.ink_colors} />
                 <KV k="نوع الطباعة" v={p.print_type_text || p.print_surface} />
@@ -167,7 +167,7 @@ export default function OrderPrintCards() {
           {/* LAMINATION SECTION */}
           {(activeCard === 'ALL' || activeCard === 'LAMINATION') && (
             <PrintBox title="قسم التبطين" color="#0284c7">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              <div className="print-grid-3">
                 <KV k="خامة التبطين 1" v={`${p.lam1_substrate || '—'} (${p.lam1_width || ''} × ${p.lam1_thick || ''} | ${p.lam1_qty_kg || ''})`} />
                 <KV k="خامة التبطين 2" v={`${p.lam2_substrate || '—'} (${p.lam2_width || ''} × ${p.lam2_thick || ''} | ${p.lam2_qty_kg || ''})`} />
                 <KV k="الصمغ / ريزن / مثبت" v={`${p.glue_type || '—'} (${p.resin_ratio || '—'} : ${p.hardener_ratio || '—'})`} />
@@ -178,7 +178,7 @@ export default function OrderPrintCards() {
           {/* SLITTER SECTION */}
           {(activeCard === 'ALL' || activeCard === 'SLITTER') && (
             <PrintBox title="قسم السليتر" color="#b45309">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              <div className="print-grid-3">
                 <KV k="عرض الوحدة" v={fin.slit_unit_width_cm} />
                 <KV k="اتجاه اللف السليتر" v={fin.slit_unwind_dir} />
                 <KV k="الطول المتري" v={fin.slit_target_meters} />
@@ -197,7 +197,7 @@ export default function OrderPrintCards() {
           {/* CUTTING SECTION */}
           {(activeCard === 'ALL' || activeCard === 'CUTTING') && (
             <PrintBox title="قسم التقطيع والتفصيل" color="#059669">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6 }}>
+              <div className="print-grid-3">
                 <KV k="شكل المنتج" v={fin.bag_shape} />
                 <KV k="مقاس التفصيل" v={fin.cut_dimensions} />
                 <KV k="نوع اللحام" v={fin.seal_type} />
@@ -215,7 +215,7 @@ export default function OrderPrintCards() {
           {/* WAREHOUSE SECTION */}
           {(activeCard === 'ALL' || activeCard === 'WAREHOUSE') && (
             <PrintBox title="قسم المخزن والخامات المنصرفة" color="#334155">
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 6, marginBottom: 8 }}>
+              <div className="print-grid-3" style={{ marginBottom: 8 }}>
                 <KV k="السعر" v={order.price_display || order.unit_price} />
                 <KV k="نوع الإذن" v={order.invoice_type_label || order.invoice_type} />
                 <KV k="العميل يخصم كور / نوع الكور" v={`${order.customer_deducts_core || '—'} / ${order.core_type || '—'}`} />
@@ -223,7 +223,8 @@ export default function OrderPrintCards() {
                 <KV k="ملاحظات المخزن" v={order.warehouse_notes} />
               </div>
               {order.warehouse_issuance?.length > 0 && (
-                <table style={{ width: '100%', minWidth: 0, fontSize: 11.5, borderCollapse: 'collapse' }}>
+                <div style={{ overflowX: 'auto' }}>
+                  <table style={{ width: '100%', minWidth: 460, fontSize: 11.5, borderCollapse: 'collapse' }}>
                   <thead>
                     <tr>
                       <th style={{ padding: 6 }}>الصنف</th><th style={{ padding: 6 }}>التاريخ</th><th style={{ padding: 6 }}>الكمية</th>
@@ -243,12 +244,13 @@ export default function OrderPrintCards() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               )}
             </PrintBox>
           )}
 
           {/* Signatures */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20, marginTop: 14, paddingTop: 14, borderTop: '2px dashed #cbd5e1' }}>
+          <div className="print-grid-4" style={{ gap: 20, marginTop: 14, paddingTop: 14, borderTop: '2px dashed #cbd5e1' }}>
             {['الإدارة الفنية', 'مشرف القسم', 'مراقب الجودة', 'أمين المخزن'].map((sig) => (
               <div key={sig} style={{ textAlign: 'center' }}>
                 <div style={{ borderBottom: '1.5px solid #1e3a8a', height: 36, marginBottom: 6 }} />

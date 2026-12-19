@@ -147,9 +147,8 @@ export default function DeveloperPage() {
           {/* Portrait */}
           <div style={{ position: 'relative', flexShrink: 0 }}>
             <div
+              className="dev-portrait"
               style={{
-                width: 144,
-                height: 144,
                 borderRadius: 24,
                 padding: 4,
                 background: 'linear-gradient(135deg, #38bdf8 0%, #ffffff 55%, #60a5fa 100%)',
@@ -190,7 +189,7 @@ export default function DeveloperPage() {
           </div>
 
           {/* Identity & Summary */}
-          <div style={{ flex: '1 1 320px', minWidth: 0 }}>
+          <div style={{ flex: '1 1 260px', minWidth: 0 }}>
             <div
               style={{
                 display: 'inline-flex',

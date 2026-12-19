@@ -57,7 +57,7 @@ export default function ArchivePrint() {
   };
 
   return (
-    <div style={{ padding: 24, background: 'var(--bg-secondary)', minHeight: '100vh' }}>
+    <div className="print-page-wrap">
       <div className="flex-between mb-4" style={{ maxWidth: 1100, margin: '0 auto 18px' }}>
         <Link to={`/archive/${order.fiscal_year}/${order.order_number}`}>
           <button className="btn-secondary">
@@ -87,13 +87,10 @@ export default function ArchivePrint() {
       >
         {/* Header Bar */}
         <div
+          className="print-card-header"
           style={{
             background: `linear-gradient(135deg, ${C.primary} 0%, ${C.primaryLight} 100%)`,
             color: C.bg,
-            padding: '24px 32px',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
           }}
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
@@ -134,10 +131,8 @@ export default function ArchivePrint() {
 
         {/* Info Strip */}
         <div
+          className="print-info-strip"
           style={{
-            display: 'grid',
-            gridTemplateColumns: '2fr 2fr 1fr',
-            gap: 1,
             background: C.border,
             borderBottom: `2px solid ${C.border}`,
           }}
@@ -163,8 +158,8 @@ export default function ArchivePrint() {
         </div>
 
         {/* 4 Sections Grid */}
-        <div style={{ padding: 24 }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
+        <div className="print-card-body">
+          <div className="print-grid-2">
             <PrintSection title="بيانات الفيلم" icon={<Icons.Film size={15} />} accent={C.primaryLight}>
               <PrintRow
                 label="الكمية المطلوبة"
@@ -236,9 +231,8 @@ export default function ArchivePrint() {
 
           {/* Signatures */}
           <div
+            className="print-grid-3"
             style={{
-              display: 'grid',
-              gridTemplateColumns: '1fr 1fr 1fr',
               gap: 30,
               marginTop: 36,
               paddingTop: 22,

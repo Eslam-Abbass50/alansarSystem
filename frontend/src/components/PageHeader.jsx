@@ -21,8 +21,8 @@ export default function PageHeader({ title, subtitle, icon, backTo, backLabel = 
           <span>{backLabel}</span>
         </Link>
       )}
-      <div className="flex-between" style={{ alignItems: 'center' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div className="flex-between page-header-row" style={{ alignItems: 'center' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, flex: '1 1 240px' }}>
           {icon && (
             <div
               style={{
@@ -35,12 +35,13 @@ export default function PageHeader({ title, subtitle, icon, backTo, backLabel = 
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
+                flexShrink: 0,
               }}
             >
               {icon}
             </div>
           )}
-          <div>
+          <div style={{ minWidth: 0 }}>
             <h1 style={{ margin: 0, fontSize: 22 }}>{title}</h1>
             {subtitle && (
               <p className="text-muted" style={{ fontSize: 13, marginTop: 2 }}>
@@ -49,7 +50,7 @@ export default function PageHeader({ title, subtitle, icon, backTo, backLabel = 
             )}
           </div>
         </div>
-        {actions && <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{actions}</div>}
+        {actions && <div className="page-header-actions" style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>{actions}</div>}
       </div>
     </div>
   );

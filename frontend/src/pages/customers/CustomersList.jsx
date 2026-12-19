@@ -296,7 +296,7 @@ export default function CustomersList() {
             </div>
           </div>
 
-          <div className="card" style={{ gridColumn: 'span 2' }}>
+          <div className="card col-span-2">
             {!activeLedger ? (
               <EmptyState title="اختر أو أنشئ سجل عميل" description="متابعة الكميات المسحوبة وتاريخ كل وردية والخلطة (مثل شيت سجل طلبيات دهيدرو فودز)." />
             ) : (
@@ -353,7 +353,7 @@ export default function CustomersList() {
               <div><h3 style={{ margin: 0 }}>{activeCustomer}</h3><p className="text-muted" style={{ fontSize: 12.5 }}>{customerOrders.length} أمر</p></div>
               <button type="button" className="btn-ghost btn-icon" onClick={() => setActiveCustomer(null)}><Icons.X size={18} /></button>
             </div>
-            <div style={{ flex: 1, overflowY: 'auto' }}>
+            <div style={{ flex: 1, overflow: 'auto' }}>
               {loadingOrders ? <Loading /> : (
                 <table style={{ minWidth: 560 }}>
                   <thead><tr><th>رقم الأمر</th><th>الطلبية</th><th>الخامة</th><th>الكمية</th><th>التاريخ</th><th></th></tr></thead>

@@ -464,8 +464,9 @@ export default function NewOrder() {
 }
 
 function Field({ label, required, span, children }) {
+  const spanClass = span ? ` col-span-${span}` : '';
   return (
-    <div className="form-group" style={{ gridColumn: span ? `span ${span}` : undefined, marginBottom: 0 }}>
+    <div className={`form-group${spanClass}`} style={{ marginBottom: 0 }}>
       <label>{label}{required && <span className="required">*</span>}</label>
       {children}
     </div>

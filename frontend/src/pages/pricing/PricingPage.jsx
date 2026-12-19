@@ -70,7 +70,7 @@ export default function PricingPage() {
       {/* Filters */}
       <div className="card mb-4">
         <div className="grid-4" style={{ alignItems: 'end' }}>
-          <div className="form-group" style={{ marginBottom: 0, gridColumn: 'span 2' }}>
+          <div className="form-group col-span-2" style={{ marginBottom: 0 }}>
             <label>بحث برقم الأمر / العميل / الطلبية</label>
             <div className="input-with-icon">
               <span className="input-icon"><Icons.Search size={16} /></span>

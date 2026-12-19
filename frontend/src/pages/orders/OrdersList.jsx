@@ -170,7 +170,7 @@ export default function OrdersList() {
         </div>
 
         <div className="grid-3" style={{ marginBottom: 14 }}>
-          <div className="form-group" style={{ marginBottom: 0, gridColumn: 'span 2' }}>
+          <div className="form-group col-span-2" style={{ marginBottom: 0 }}>
             <label>بحث بالصنف أو الكود أو العميل</label>
             <div className="input-with-icon">
               <span className="input-icon"><Icons.Search size={16} /></span>

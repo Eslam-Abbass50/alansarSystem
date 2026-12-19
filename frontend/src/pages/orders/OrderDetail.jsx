@@ -298,7 +298,7 @@ export default function OrderDetail() {
         <div className="card mb-4">
           <div style={{ display: 'flex', alignItems: 'center', gap: 22, flexWrap: 'wrap' }}>
             <ProgressRing percent={progressPct} size={86} stroke={8} color="var(--brand-600)" label="إنجاز" />
-            <div style={{ flex: 1, minWidth: 260 }}>
+            <div style={{ flex: '1 1 240px', minWidth: 0 }}>
               <div className="grid-4">
                 <div style={{ padding: 12, borderRadius: 10, background: 'var(--bg-subtle)', border: '1px solid var(--border)' }}>
                   <div className="text-muted" style={{ fontSize: 12 }}>الكمية المطلوبة</div>
@@ -372,7 +372,7 @@ export default function OrderDetail() {
           </div>
         </div>
 
-        <form onSubmit={addIssuance} style={{ display: 'grid', gridTemplateColumns: '2fr 1.2fr 1fr 1.2fr 1.2fr 1.2fr auto', gap: 8, marginBottom: 14 }}>
+        <form onSubmit={addIssuance} className="issuance-grid">
           <input placeholder="الصنف / الخامة *" value={newIssuance.item_name} onChange={(e) => setNewIssuance({ ...newIssuance, item_name: e.target.value })} required />
           <input type="date" value={newIssuance.issue_date} onChange={(e) => setNewIssuance({ ...newIssuance, issue_date: e.target.value })} />
           <input type="number" step="0.01" placeholder="الكمية كجم *" value={newIssuance.qty_kg} onChange={(e) => setNewIssuance({ ...newIssuance, qty_kg: e.target.value })} required />

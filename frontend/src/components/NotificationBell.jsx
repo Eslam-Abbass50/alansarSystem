@@ -148,22 +148,7 @@ export default function NotificationBell() {
       </button>
 
       {open && (
-        <div
-          className="modal-pop"
-          style={{
-            position: 'absolute',
-            top: 'calc(100% + 10px)',
-            left: 0,
-            width: 390,
-            maxWidth: '92vw',
-            background: 'var(--bg-card)',
-            border: '1px solid var(--border)',
-            borderRadius: 14,
-            boxShadow: 'var(--shadow-xl)',
-            zIndex: 200,
-            overflow: 'hidden',
-          }}
-        >
+        <div className="modal-pop notif-dropdown">
           <div
             className="flex-between"
             style={{

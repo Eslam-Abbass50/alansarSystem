@@ -110,20 +110,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ showToast }}>
       {children}
-      <div
-        className="no-print"
-        style={{
-          position: 'fixed',
-          bottom: 22,
-          left: 22,
-          zIndex: 2000,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 10,
-          maxWidth: 360,
-          pointerEvents: 'none',
-        }}
-      >
+      <div className="no-print toast-stack">
         {toasts.map((t) => {
           const palette = {
             success: { bg: '#065f46', border: '#10b981', icon: Icons.CheckCircle },
