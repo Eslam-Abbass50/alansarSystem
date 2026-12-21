@@ -152,7 +152,15 @@ export default function Dashboard() {
                 </button>
               </Link>
             )}
-            {role !== 'WAREHOUSE_MANAGER' && (
+            {role === 'HR_MANAGER' && (
+              <Link to="/hr">
+                <button style={{ background: '#ffffff', color: '#1e3a8a', fontWeight: 700, padding: '10px 18px' }}>
+                  <Icons.Fingerprint size={16} />
+                  <span>شؤون الموظفين والبصمة</span>
+                </button>
+              </Link>
+            )}
+            {role !== 'WAREHOUSE_MANAGER' && role !== 'HR_MANAGER' && (
               <Link to="/departments">
                 <button style={{ background: 'rgba(14, 165, 233, 0.24)', color: '#e0f2fe', border: '1px solid rgba(56, 189, 248, 0.35)' }}>
                   <Icons.Factory size={16} />
@@ -301,6 +309,7 @@ export default function Dashboard() {
               ...(role === 'FACTORY_GM' || role === 'QUALITY_MANAGER' ? [{ to: '/calculators', icon: Icons.Calculator, label: 'حاسبة وزن العينة والسمك', primary: role === 'QUALITY_MANAGER' }] : []),
               ...(role === 'FACTORY_GM' || role === 'PRODUCTION_MANAGER' || role === 'QUALITY_MANAGER' ? [{ to: '/waste', icon: Icons.Recycle, label: 'معرفة الهالك والعجز/الزيادة' }] : []),
               ...(role === 'FACTORY_GM' || role === 'QUALITY_MANAGER' || role === 'WAREHOUSE_MANAGER' ? [{ to: '/customers', icon: Icons.Users, label: 'العملاء وسجلات السحب' }] : []),
+              ...(role === 'FACTORY_GM' || role === 'HR_MANAGER' ? [{ to: '/hr', icon: Icons.Fingerprint, label: 'الموارد البشرية والبصمة', primary: role === 'HR_MANAGER' }] : []),
               ...(role === 'FACTORY_GM' ? [{ to: '/users', icon: Icons.User, label: 'إدارة المدراء والصلاحيات' }] : []),
             ].map((item) => {
               const IconCmp = item.icon;

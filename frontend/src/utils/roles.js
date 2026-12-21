@@ -26,6 +26,11 @@ export const ROLE_META = {
     badgeColor: '#d97706',
     description: 'صرف الخامات للإنتاج، استلام المنتج النهائي والتحميل، ومتابعة الكور وخطط السحب',
   },
+  HR_MANAGER: {
+    label: 'مسؤول الموارد البشرية (HR)',
+    badgeColor: '#7c3aed',
+    description: 'إدارة ملفات الموظفين، أجهزة البصمة والحضور والانصراف، الإجازات، السلف والرواتب الشهرية',
+  },
 };
 
 export function normalizeRole(role) {
@@ -85,6 +90,11 @@ export function canAccessPath(user, path) {
       '/film-plan', // قراءة فقط لتجهيز خامات الفيلم
       '/customers',
       '/archive',
+      '/developer',
+    ],
+    HR_MANAGER: [
+      '/',
+      '/hr',
       '/developer',
     ],
   };

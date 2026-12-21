@@ -16,6 +16,7 @@ const CATEGORY_META = {
   CUSTOMER: { label: 'العملاء', color: '#0284c7' },
   IMPORT: { label: 'استيراد الإكسل', color: '#1d4ed8' },
   USER: { label: 'المدراء', color: '#1e3a8a' },
+  HR: { label: 'الموارد البشرية والبصمة', color: '#7c3aed' },
   SYSTEM: { label: 'النظام', color: '#64748b' },
 };
 

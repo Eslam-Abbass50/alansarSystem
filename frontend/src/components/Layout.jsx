@@ -36,6 +36,12 @@ const NAV_GROUPS = [
     ],
   },
   {
+    title: 'الموارد البشرية والبصمة',
+    items: [
+      { path: '/hr', label: 'شؤون الموظفين والبصمة (HR)', icon: Icons.Fingerprint },
+    ],
+  },
+  {
     title: 'العملاء والإدارة',
     items: [
       { path: '/customers', label: 'العملاء وسجلات السحب', icon: Icons.Users },
@@ -68,6 +74,7 @@ function getPageTitle(pathname) {
   if (pathname.startsWith('/customers')) return 'العملاء وسجلات السحب';
   if (pathname === '/import') return 'مركز استيراد ملفات الإكسل';
   if (pathname === '/users') return 'إدارة المدراء والصلاحيات';
+  if (pathname === '/hr') return 'الموارد البشرية وشؤون الموظفين والبصمة';
   if (pathname === '/developer') return 'مطور النظام — إسلام عباس رمضان';
   return 'الأنصار ERP';
 }

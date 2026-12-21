@@ -17,6 +17,7 @@ import PricingPage from './pages/pricing/PricingPage.jsx';
 import CalculatorsPage from './pages/calculators/CalculatorsPage.jsx';
 import ExcelImportPage from './pages/import/ExcelImportPage.jsx';
 import UsersManagementPage from './pages/users/UsersManagementPage.jsx';
+import HrPage from './pages/hr/HrPage.jsx';
 import DeveloperPage from './pages/developer/DeveloperPage.jsx';
 import CustomersList from './pages/customers/CustomersList.jsx';
 import ArchiveList from './pages/archive/ArchiveList.jsx';
@@ -65,6 +66,9 @@ export default function App() {
         <Route path="/archive/new/form" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER']}><NewArchiveOrder /></ProtectedRoute>} />
         <Route path="/archive/:year/:orderNumber" element={<ArchiveDetail />} />
         <Route path="/archive/:orderNumber" element={<ArchiveDetail />} />
+
+        {/* الموارد البشرية والبصمة */}
+        <Route path="/hr" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'HR_MANAGER']}><HrPage /></ProtectedRoute>} />
 
         {/* خاص بمدير عام المصنع فقط */}
         <Route path="/pricing" element={<ProtectedRoute allowedRoles={['FACTORY_GM']}><PricingPage /></ProtectedRoute>} />
