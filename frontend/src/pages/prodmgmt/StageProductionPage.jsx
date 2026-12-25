@@ -10,7 +10,7 @@ import EmptyState from '../../components/EmptyState.jsx';
 import ConfirmDeleteModal from '../../components/ConfirmDeleteModal.jsx';
 import { useToast } from '../../components/Motion.jsx';
 import { Icons } from '../../components/Icons.jsx';
-import { fmtKg, getStageLabel, JobTypeBadge, ProdStatusBadge, SHIFTS, STAGE_MAP } from './prodConstants.js';
+import { fmtKg, getStageLabel, JobTypeBadge, ProdStatusBadge, SHIFTS, STAGE_MAP } from './prodConstants.jsx';
 import ShiftEntryModal from './ShiftEntryModal.jsx';
 import HandoverModal from './HandoverModal.jsx';
 import EnrollOrderModal from './EnrollOrderModal.jsx';

@@ -4,7 +4,7 @@ import { useAuth } from '../../context/AuthContext.jsx';
 import { useToast } from '../../components/Motion.jsx';
 import { Icons } from '../../components/Icons.jsx';
 import { canManageOrders } from '../../utils/roles.js';
-import { fmtKg, getStageLabel, makeIdempotencyKey, SHIFTS, todayIso } from './prodConstants.js';
+import { fmtKg, getStageLabel, makeIdempotencyKey, SHIFTS, todayIso } from './prodConstants.jsx';
 
 export default function ShiftEntryModal({
   isOpen,

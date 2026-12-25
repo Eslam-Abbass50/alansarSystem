@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { api } from '../../api/client.js';
 import { useToast } from '../../components/Motion.jsx';
 import { Icons } from '../../components/Icons.jsx';
-import { fmtKg, getStageLabel, makeIdempotencyKey, SHIFTS, todayIso } from './prodConstants.js';
+import { fmtKg, getStageLabel, makeIdempotencyKey, SHIFTS, todayIso } from './prodConstants.jsx';
 
 export default function HandoverModal({
   isOpen,

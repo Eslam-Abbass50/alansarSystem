@@ -9,7 +9,7 @@ import Loading from '../../components/Loading.jsx';
 import EmptyState from '../../components/EmptyState.jsx';
 import { ProgressRing, useToast } from '../../components/Motion.jsx';
 import { Icons } from '../../components/Icons.jsx';
-import { fmtKg, getStageLabel, JobTypeBadge, PROD_STAGES, ProdStatusBadge } from './prodConstants.js';
+import { fmtKg, getStageLabel, JobTypeBadge, PROD_STAGES, ProdStatusBadge } from './prodConstants.jsx';
 import { DailyTrendChart, HorizontalBarChart, ShiftComparisonChart } from './ProdCharts.jsx';
 import EnrollOrderModal from './EnrollOrderModal.jsx';
 

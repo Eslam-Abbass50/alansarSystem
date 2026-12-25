@@ -5,7 +5,7 @@ import StatCard from '../../components/StatCard.jsx';
 import Loading from '../../components/Loading.jsx';
 import { useToast } from '../../components/Motion.jsx';
 import { Icons } from '../../components/Icons.jsx';
-import { fmtKg, getStageLabel, PROD_STAGES, ProdStatusBadge, SHIFTS, todayIso } from './prodConstants.js';
+import { fmtKg, getStageLabel, PROD_STAGES, ProdStatusBadge, SHIFTS, todayIso } from './prodConstants.jsx';
 import { DailyTrendChart, HorizontalBarChart, ShiftComparisonChart } from './ProdCharts.jsx';
 
 export default function ProductionReportsPage() {

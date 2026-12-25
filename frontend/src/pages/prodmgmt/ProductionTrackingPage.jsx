@@ -15,7 +15,7 @@ import {
   PROD_STAGES,
   ProdStatusBadge,
   TRACKING_STATUS_META,
-} from './prodConstants.js';
+} from './prodConstants.jsx';
 import EnrollOrderModal from './EnrollOrderModal.jsx';
 
 export default function ProductionTrackingPage() {

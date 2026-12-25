@@ -6,7 +6,7 @@ import Loading from '../../components/Loading.jsx';
 import EmptyState from '../../components/EmptyState.jsx';
 import { useToast } from '../../components/Motion.jsx';
 import { Icons } from '../../components/Icons.jsx';
-import { fmtKg, getStageLabel, PROD_STAGES, SHIFTS } from './prodConstants.js';
+import { fmtKg, getStageLabel, PROD_STAGES, SHIFTS } from './prodConstants.jsx';
 import { HorizontalBarChart, ShiftComparisonChart } from './ProdCharts.jsx';
 
 export default function ProductionWastePage() {

@@ -1,4 +1,4 @@
-import { fmtKg } from './prodConstants.js';
+import { fmtKg } from './prodConstants.jsx';
 
 /**
  * Interactive Horizontal Comparison Bar Chart (Stages or Shifts).
