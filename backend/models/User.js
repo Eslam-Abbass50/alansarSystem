@@ -12,6 +12,8 @@ export const ROLE_VALUES = [
   'QUALITY_MANAGER',    // مدير الجودة (الجودة + الهالك + الحاسبة + فحص الأقسام والأوامر)
   'WAREHOUSE_MANAGER',  // مدير المخزن (صرف الخامات + استلام المنتج النهائي + الكور + الخطة قراءة)
   'HR_MANAGER',         // مسؤول الموارد البشرية وشؤون العاملين والبصمة والرواتب
+  'STAGE_SUPERVISOR',   // مسؤول مرحلة إنتاجية
+  'SHIFT_SUPERVISOR',   // مسؤول وردية إنتاجية
   // أدوار متوافقة مع الإصدارات السابقة
   'ADMIN',
   'PLANNER',
@@ -54,6 +56,11 @@ const userSchema = new mongoose.Schema(
     is_active: {
       type: Boolean,
       default: true,
+    },
+    assigned_stage: {
+      type: String,
+      enum: ['', 'FILM', 'PRINT', 'LAMINATION', 'SLITTER', 'CUTTING'],
+      default: '',
     },
     last_login_at: {
       type: Date,

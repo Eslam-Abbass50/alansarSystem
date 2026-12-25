@@ -18,6 +18,11 @@ import CalculatorsPage from './pages/calculators/CalculatorsPage.jsx';
 import ExcelImportPage from './pages/import/ExcelImportPage.jsx';
 import UsersManagementPage from './pages/users/UsersManagementPage.jsx';
 import HrPage from './pages/hr/HrPage.jsx';
+import ProductionDashboardPage from './pages/prodmgmt/ProductionDashboardPage.jsx';
+import StageProductionPage from './pages/prodmgmt/StageProductionPage.jsx';
+import ProductionWastePage from './pages/prodmgmt/ProductionWastePage.jsx';
+import ProductionTrackingPage from './pages/prodmgmt/ProductionTrackingPage.jsx';
+import ProductionReportsPage from './pages/prodmgmt/ProductionReportsPage.jsx';
 import DeveloperPage from './pages/developer/DeveloperPage.jsx';
 import CustomersList from './pages/customers/CustomersList.jsx';
 import ArchiveList from './pages/archive/ArchiveList.jsx';
@@ -39,6 +44,17 @@ export default function App() {
         }
       >
         <Route path="/" element={<Dashboard />} />
+
+        {/* إدارة الإنتاج (Production Management Module) */}
+        <Route path="/prod-mgmt" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR']}><ProductionDashboardPage /></ProtectedRoute>} />
+        <Route path="/prod-mgmt/film" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR']}><StageProductionPage stageKey="FILM" /></ProtectedRoute>} />
+        <Route path="/prod-mgmt/print" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR']}><StageProductionPage stageKey="PRINT" /></ProtectedRoute>} />
+        <Route path="/prod-mgmt/lamination" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR']}><StageProductionPage stageKey="LAMINATION" /></ProtectedRoute>} />
+        <Route path="/prod-mgmt/slitter" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR']}><StageProductionPage stageKey="SLITTER" /></ProtectedRoute>} />
+        <Route path="/prod-mgmt/cutting" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR']}><StageProductionPage stageKey="CUTTING" /></ProtectedRoute>} />
+        <Route path="/prod-mgmt/tracking" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'WAREHOUSE_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR']}><ProductionTrackingPage /></ProtectedRoute>} />
+        <Route path="/prod-mgmt/waste" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR']}><ProductionWastePage /></ProtectedRoute>} />
+        <Route path="/prod-mgmt/reports" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR']}><ProductionReportsPage /></ProtectedRoute>} />
 
         {/* السنتر */}
         <Route path="/center" element={<CenterOrders />} />

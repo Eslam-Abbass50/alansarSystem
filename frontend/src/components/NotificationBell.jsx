@@ -11,6 +11,7 @@ const CATEGORY_META = {
   RECIPE: { label: 'خلطات الفيلم', color: '#7c3aed' },
   PLAN: { label: 'خطة الفيلم', color: '#0891b2' },
   DEPARTMENT: { label: 'الأقسام والمخزن', color: '#059669' },
+  PRODUCTION: { label: 'إدارة الإنتاج', color: '#1d4ed8' },
   WASTE: { label: 'الهالك', color: '#dc2626' },
   ARCHIVE: { label: 'الأرشيف', color: '#475569' },
   CUSTOMER: { label: 'العملاء', color: '#0284c7' },

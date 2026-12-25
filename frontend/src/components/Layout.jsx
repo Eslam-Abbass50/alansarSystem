@@ -14,6 +14,20 @@ const NAV_GROUPS = [
     ],
   },
   {
+    title: 'إدارة الإنتاج — Production',
+    items: [
+      { path: '/prod-mgmt', label: 'لوحة إدارة الإنتاج', icon: Icons.Factory, exact: true },
+      { path: '/prod-mgmt/film', label: 'إنتاج الفيلم', icon: Icons.Film },
+      { path: '/prod-mgmt/print', label: 'إنتاج الطباعة', icon: Icons.Printer },
+      { path: '/prod-mgmt/lamination', label: 'إنتاج التبطين', icon: Icons.Layers },
+      { path: '/prod-mgmt/slitter', label: 'إنتاج السليتر', icon: Icons.Sliders },
+      { path: '/prod-mgmt/cutting', label: 'إنتاج التقطيع', icon: Icons.Scissors },
+      { path: '/prod-mgmt/tracking', label: 'متابعة الأوردرات', icon: Icons.Activity },
+      { path: '/prod-mgmt/waste', label: 'هالك الإنتاج والورديات', icon: Icons.Recycle },
+      { path: '/prod-mgmt/reports', label: 'تقارير الإنتاج', icon: Icons.FileSpreadsheet },
+    ],
+  },
+  {
     title: 'خطوط الإنتاج والأوامر',
     items: [
       { path: '/center', label: 'خط السنتر (CENTER)', icon: Icons.Layers },
@@ -55,6 +69,15 @@ const NAV_GROUPS = [
 
 function getPageTitle(pathname) {
   if (pathname === '/') return 'لوحة القيادة والتحليل';
+  if (pathname === '/prod-mgmt') return 'إدارة الإنتاج — Production Management';
+  if (pathname === '/prod-mgmt/film') return 'إنتاج الفيلم — Film Production';
+  if (pathname === '/prod-mgmt/print') return 'إنتاج الطباعة — Printing';
+  if (pathname === '/prod-mgmt/lamination') return 'إنتاج التبطين — Lamination';
+  if (pathname === '/prod-mgmt/slitter') return 'إنتاج السليتر — Slitting';
+  if (pathname === '/prod-mgmt/cutting') return 'إنتاج التقطيع — Cutting';
+  if (pathname === '/prod-mgmt/tracking') return 'متابعة الأوردرات — Production Tracking';
+  if (pathname === '/prod-mgmt/waste') return 'إدارة الهالك والورديات — Waste Management';
+  if (pathname === '/prod-mgmt/reports') return 'تقارير الإنتاج اليومية والأسبوعية';
   if (pathname === '/center') return 'أوامر خط السنتر (CENTER)';
   if (pathname === '/center/new') return 'أمر سنتر جديد';
   if (pathname.startsWith('/center/')) return 'تفاصيل أمر السنتر';

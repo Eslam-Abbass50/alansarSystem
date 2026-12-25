@@ -23,6 +23,18 @@ const orderSchema = new mongoose.Schema(
     is_urgent: { type: Boolean, default: false },
     order_category: { type: String, enum: ['COMMERCIAL', 'SAMPLE'], default: 'COMMERCIAL' },
     order_condition: { type: String, default: 'جديدة' }, // حالة الطلبية: جديدة / قديمة / عينة
+    job_type: {
+      type: String,
+      enum: ['INTERNAL', 'EXTERNAL_INBOUND', 'EXTERNAL_OUTBOUND'],
+      default: 'INTERNAL',
+      index: true,
+    },
+    external_source: { type: String, default: '', trim: true }, // مصدر الشغل الخارجي / جهة التشغيل بالخارج
+    external_material: { type: String, default: '', trim: true }, // مثل: بروبلين / كاست / بولي إستر
+    required_stages: {
+      type: [String],
+      default: [],
+    },
     is_repeat_order: { type: Boolean, default: false },
     customer_id: { type: mongoose.Schema.Types.ObjectId, ref: 'Customer', default: null },
     customer_name_snapshot: { type: String, default: '', trim: true }, // اسم العميل من الشيت أو وقت الإنشاء

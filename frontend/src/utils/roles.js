@@ -31,6 +31,16 @@ export const ROLE_META = {
     badgeColor: '#7c3aed',
     description: 'إدارة ملفات الموظفين، أجهزة البصمة والحضور والانصراف، الإجازات، السلف والرواتب الشهرية',
   },
+  STAGE_SUPERVISOR: {
+    label: 'مسؤول المرحلة',
+    badgeColor: '#0891b2',
+    description: 'تسجيل الإنتاج والهالك والتسليم والاستلام في المرحلة الإنتاجية المكلف بها',
+  },
+  SHIFT_SUPERVISOR: {
+    label: 'مسؤول الوردية',
+    badgeColor: '#0d9488',
+    description: 'تسجيل إنتاج وهالك الورديات الثلاث ومتابعة الأوردرات الجارية',
+  },
 };
 
 export function normalizeRole(role) {
@@ -62,6 +72,7 @@ export function canAccessPath(user, path) {
   const rules = {
     PRODUCTION_MANAGER: [
       '/',
+      '/prod-mgmt',
       '/center',
       '/orders',
       '/departments',
@@ -73,6 +84,7 @@ export function canAccessPath(user, path) {
     ],
     QUALITY_MANAGER: [
       '/',
+      '/prod-mgmt',
       '/center',
       '/orders',
       '/departments',
@@ -84,12 +96,25 @@ export function canAccessPath(user, path) {
     ],
     WAREHOUSE_MANAGER: [
       '/',
+      '/prod-mgmt/tracking',
       '/center',
       '/orders',
       '/departments',
       '/film-plan', // قراءة فقط لتجهيز خامات الفيلم
       '/customers',
       '/archive',
+      '/developer',
+    ],
+    STAGE_SUPERVISOR: [
+      '/',
+      '/prod-mgmt',
+      '/departments',
+      '/developer',
+    ],
+    SHIFT_SUPERVISOR: [
+      '/',
+      '/prod-mgmt',
+      '/departments',
       '/developer',
     ],
     HR_MANAGER: [

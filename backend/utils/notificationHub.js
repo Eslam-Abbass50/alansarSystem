@@ -8,6 +8,8 @@ const ROLE_LABELS = {
   QUALITY_MANAGER: 'مدير الجودة',
   WAREHOUSE_MANAGER: 'مدير المخزن',
   HR_MANAGER: 'مسؤول الموارد البشرية (HR)',
+  STAGE_SUPERVISOR: 'مسؤول المرحلة',
+  SHIFT_SUPERVISOR: 'مسؤول الوردية',
   WAREHOUSE: 'مدير المخزن',
   OPERATOR: 'مشغل',
   SALES: 'مبيعات',
