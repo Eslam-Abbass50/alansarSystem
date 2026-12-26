@@ -3,6 +3,8 @@ import mongoose from 'mongoose';
 export const PROD_STAGES = ['FILM', 'PRINT', 'LAMINATION', 'SLITTER', 'CUTTING'];
 export const JOB_TYPES = ['INTERNAL', 'EXTERNAL_INBOUND', 'EXTERNAL_OUTBOUND'];
 export const TRACKING_STATUSES = ['NOT_STARTED', 'IN_PROGRESS', 'AWAITING_HANDOVER', 'COMPLETED'];
+export const DECISION_STATUSES = ['PENDING_DECISION', 'ROUTED'];
+export const OUTPUT_TYPES = ['UNDECIDED', 'ROLLS', 'CUT_BAGS'];
 
 const stageProgressSchema = new mongoose.Schema(
   {
@@ -50,6 +52,20 @@ const productionOrderStateSchema = new mongoose.Schema(
       type: String,
       enum: JOB_TYPES,
       default: 'INTERNAL',
+      index: true,
+    },
+    decision_status: {
+      type: String,
+      enum: DECISION_STATUSES,
+      default: 'ROUTED',
+      index: true,
+    },
+    decision_by_name: { type: String, default: '', trim: true },
+    decision_at: { type: Date, default: null },
+    output_type: {
+      type: String,
+      enum: OUTPUT_TYPES,
+      default: 'UNDECIDED',
       index: true,
     },
     external_source: { type: String, default: '', trim: true },

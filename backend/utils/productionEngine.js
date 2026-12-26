@@ -71,8 +71,8 @@ export function getDefaultDateRanges(refDateStr) {
  * Build initial ordered stage progress array from selected required_stages.
  */
 export function buildStagesArray(requiredStages = [], orderedQtyKg = 0, existingStages = []) {
-  const uniqueReq = PROD_STAGES.filter((s) => requiredStages.includes(s));
-  const finalReq = uniqueReq.length > 0 ? uniqueReq : [...PROD_STAGES];
+  const uniqueReq = requiredStages.filter((s, i, arr) => PROD_STAGES.includes(s) && arr.indexOf(s) === i);
+  const finalReq = uniqueReq.length > 0 ? uniqueReq : [];
   const existingMap = new Map((existingStages || []).map((st) => [st.stage, st]));
 
   return PROD_STAGES.map((stage) => {
@@ -90,7 +90,7 @@ export function buildStagesArray(requiredStages = [], orderedQtyKg = 0, existing
       waste_qty_kg: round3(prev?.waste_qty_kg || 0),
       handed_over_qty_kg: round3(prev?.handed_over_qty_kg || 0),
       accepted_in_qty_kg: round3(prev?.accepted_in_qty_kg || 0),
-      remaining_qty_kg: 0,
+      remaining_qty_kg: isReq && seqIdx === 0 ? round3(Math.max(0, (Number(orderedQtyKg) || 0) - (Number(prev?.produced_qty_kg) || 0))) : 0,
       awaiting_transfer_qty_kg: 0,
       is_manually_completed: Boolean(prev?.is_manually_completed),
       started_at: prev?.started_at || null,
@@ -151,7 +151,37 @@ export function inferStagesFromSpecs({ filmSpec, printLamSpec, finishingSpec, jo
  * - overall_status becomes COMPLETED ONLY when EVERY required stage is COMPLETED.
  */
 export function computeOrderStateSnapshot(stateDoc, entries = [], handovers = []) {
-  const reqStages = PROD_STAGES.filter((s) => (stateDoc.required_stages || []).includes(s));
+  const reqStages = (stateDoc.required_stages || []).filter((s, i, arr) => PROD_STAGES.includes(s) && arr.indexOf(s) === i);
+  const isPendingDecision = stateDoc.decision_status === 'PENDING_DECISION' && reqStages.length === 0;
+
+  if (isPendingDecision) {
+    return {
+      stages: PROD_STAGES.map((stage) => ({
+        stage,
+        is_required: false,
+        sequence_order: 0,
+        status: 'SKIPPED',
+        input_qty_kg: 0,
+        produced_qty_kg: 0,
+        waste_qty_kg: 0,
+        handed_over_qty_kg: 0,
+        accepted_in_qty_kg: 0,
+        remaining_qty_kg: 0,
+        awaiting_transfer_qty_kg: 0,
+        is_manually_completed: false,
+        started_at: null,
+        completed_at: null,
+        last_activity_at: null,
+      })),
+      overall_status: 'NOT_STARTED',
+      current_stage: 'PENDING_DECISION',
+      total_final_good_kg: 0,
+      total_waste_kg: 0,
+      remaining_final_kg: round3(Number(stateDoc.ordered_qty_kg) || 0),
+      last_movement_at: null,
+    };
+  }
+
   const finalReq = reqStages.length > 0 ? reqStages : [...PROD_STAGES];
   const existingMap = new Map((stateDoc.stages || []).map((st) => [st.stage, st]));
 
@@ -362,4 +392,105 @@ export async function recalculateOrderState(stateId) {
   }
 
   return state;
+}
+
+/**
+ * Automatically register a newly created Center/Stack Order into Production Management
+ * as PENDING_DECISION so the Production Manager can immediately choose its starting stage
+ * and execution route (Film / Print / Lamination / Slitter / Cutting / Rolls vs Cut Bags).
+ */
+export async function autoEnrollOrderInProduction(orderDoc, { filmSpec = null, printLamSpec = null, finishingSpec = null, userId = null } = {}) {
+  try {
+    if (!orderDoc?._id) return null;
+    const existing = await ProductionOrderState.findOne({ order_source: 'ORDER', order_ref_id: orderDoc._id });
+    if (existing) return existing;
+
+    const specsSummary = [
+      filmSpec?.width_spec ? `عرض ${filmSpec.width_spec}` : '',
+      filmSpec?.thickness_text || filmSpec?.thickness_micron ? `سمك ${filmSpec.thickness_text || filmSpec.thickness_micron}` : '',
+      printLamSpec?.colors_count_text || printLamSpec?.colors_count ? `${printLamSpec.colors_count_text || printLamSpec.colors_count} لون` : '',
+      finishingSpec?.cut_dimensions || '',
+    ].filter(Boolean).join(' • ');
+
+    const isCut = Boolean(finishingSpec?.cut_dimensions || finishingSpec?.seal_type || finishingSpec?.bag_shape);
+    const hasPrint = Boolean(printLamSpec?.colors_count > 0 || printLamSpec?.colors_count_text || printLamSpec?.ink_colors);
+    const hasLam = Boolean(printLamSpec?.lam1_substrate || printLamSpec?.lam2_substrate || printLamSpec?.glue_type);
+
+    return await ProductionOrderState.create({
+      order_source: 'ORDER',
+      order_ref_id: orderDoc._id,
+      order_code: orderDoc.order_code,
+      fiscal_year: orderDoc.fiscal_year || new Date().getFullYear(),
+      line_type: orderDoc.line_type || 'CENTER',
+      order_date: orderDoc.order_date || new Date(),
+      customer_name: orderDoc.customer_name_snapshot || '',
+      product_name: orderDoc.product_name || `أمر #${orderDoc.order_code}`,
+      material_type: filmSpec?.material_type || orderDoc.external_material || '',
+      specs_summary: specsSummary,
+      job_type: orderDoc.job_type || 'INTERNAL',
+      decision_status: 'PENDING_DECISION',
+      output_type: isCut ? 'CUT_BAGS' : hasLam || hasPrint ? 'ROLLS' : 'UNDECIDED',
+      external_source: orderDoc.external_source || '',
+      external_material: orderDoc.external_material || '',
+      ordered_qty_kg: Number(orderDoc.ordered_qty_kg) || 0,
+      required_stages: [],
+      stages: buildStagesArray([], orderDoc.ordered_qty_kg || 0),
+      overall_status: 'NOT_STARTED',
+      current_stage: 'PENDING_DECISION',
+      remaining_final_kg: round3(Number(orderDoc.ordered_qty_kg) || 0),
+      created_by: userId || orderDoc.prepared_by || null,
+    });
+  } catch (err) {
+    console.error('autoEnrollOrderInProduction error:', err.message);
+    return null;
+  }
+}
+
+/**
+ * Automatically register a newly created Archive (Stack) Order into Production Management
+ * as PENDING_DECISION.
+ */
+export async function autoEnrollArchiveInProduction(archDoc, { userId = null } = {}) {
+  try {
+    if (!archDoc?._id) return null;
+    const existing = await ProductionOrderState.findOne({ order_source: 'ARCHIVE', order_ref_id: archDoc._id });
+    if (existing) return existing;
+
+    const specsSummary = [
+      archDoc.film?.width ? `عرض ${archDoc.film.width}` : '',
+      archDoc.film?.thickness ? `سمك ${archDoc.film.thickness}` : '',
+      archDoc.printing?.colors_count ? `${archDoc.printing.colors_count} لون` : '',
+      archDoc.cutting?.cut_dimensions || '',
+    ].filter(Boolean).join(' • ');
+
+    const isCut = Boolean(archDoc.cutting?.cut_dimensions || archDoc.cutting?.seal_type || archDoc.cutting?.product_shape);
+    const hasPrint = Boolean(archDoc.printing?.colors_count || archDoc.printing?.colors);
+    const qty = Number(archDoc.film?.quantity_kg) || 0;
+
+    return await ProductionOrderState.create({
+      order_source: 'ARCHIVE',
+      order_ref_id: archDoc._id,
+      order_code: String(archDoc.order_number),
+      fiscal_year: archDoc.fiscal_year || new Date().getFullYear(),
+      line_type: 'STACK',
+      order_date: archDoc.order_date || new Date(),
+      customer_name: archDoc.customer_name || '',
+      product_name: archDoc.order_name || `أمر #${archDoc.order_number}`,
+      material_type: archDoc.film?.material_type || '',
+      specs_summary: specsSummary,
+      job_type: 'INTERNAL',
+      decision_status: 'PENDING_DECISION',
+      output_type: isCut ? 'CUT_BAGS' : hasPrint ? 'ROLLS' : 'UNDECIDED',
+      ordered_qty_kg: qty,
+      required_stages: [],
+      stages: buildStagesArray([], qty),
+      overall_status: 'NOT_STARTED',
+      current_stage: 'PENDING_DECISION',
+      remaining_final_kg: round3(qty),
+      created_by: userId || null,
+    });
+  } catch (err) {
+    console.error('autoEnrollArchiveInProduction error:', err.message);
+    return null;
+  }
 }
