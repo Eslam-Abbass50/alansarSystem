@@ -23,6 +23,8 @@ import StageProductionPage from './pages/prodmgmt/StageProductionPage.jsx';
 import ProductionWastePage from './pages/prodmgmt/ProductionWastePage.jsx';
 import ProductionTrackingPage from './pages/prodmgmt/ProductionTrackingPage.jsx';
 import ProductionReportsPage from './pages/prodmgmt/ProductionReportsPage.jsx';
+import QualityModulePage from './pages/quality/QualityModulePage.jsx';
+import ItModulePage from './pages/it/ItModulePage.jsx';
 import DeveloperPage from './pages/developer/DeveloperPage.jsx';
 import CustomersList from './pages/customers/CustomersList.jsx';
 import ArchiveList from './pages/archive/ArchiveList.jsx';
@@ -58,12 +60,12 @@ export default function App() {
 
         {/* السنتر */}
         <Route path="/center" element={<CenterOrders />} />
-        <Route path="/center/new" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER']}><NewCenterOrder /></ProtectedRoute>} />
+        <Route path="/center/new" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER']}><NewCenterOrder /></ProtectedRoute>} />
         <Route path="/center/:id" element={<OrderDetail />} />
 
         {/* الأستاك وأوامر الشغل */}
         <Route path="/orders" element={<OrdersList />} />
-        <Route path="/orders/new" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER']}><NewOrder /></ProtectedRoute>} />
+        <Route path="/orders/new" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER']}><NewOrder /></ProtectedRoute>} />
         <Route path="/orders/:id" element={<OrderDetail />} />
 
         {/* أرشيف خلطات الفيلم وخطة الفيلم */}
@@ -78,10 +80,16 @@ export default function App() {
         {/* العملاء والأرشيف */}
         <Route path="/customers" element={<CustomersList />} />
         <Route path="/archive" element={<ArchiveList />} />
-        <Route path="/archive/new" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER']}><SelectSourceOrder /></ProtectedRoute>} />
-        <Route path="/archive/new/form" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER']}><NewArchiveOrder /></ProtectedRoute>} />
+        <Route path="/archive/new" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER']}><SelectSourceOrder /></ProtectedRoute>} />
+        <Route path="/archive/new/form" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER']}><NewArchiveOrder /></ProtectedRoute>} />
         <Route path="/archive/:year/:orderNumber" element={<ArchiveDetail />} />
         <Route path="/archive/:orderNumber" element={<ArchiveDetail />} />
+
+        {/* مديول الجودة وخطة الطباعة */}
+        <Route path="/quality" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'QUALITY_MANAGER', 'PRODUCTION_MANAGER']}><QualityModulePage /></ProtectedRoute>} />
+
+        {/* مديول تكنولوجيا المعلومات والصيانة */}
+        <Route path="/it" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'IT_MANAGER']}><ItModulePage /></ProtectedRoute>} />
 
         {/* الموارد البشرية والبصمة */}
         <Route path="/hr" element={<ProtectedRoute allowedRoles={['FACTORY_GM', 'HR_MANAGER']}><HrPage /></ProtectedRoute>} />

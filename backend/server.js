@@ -20,6 +20,8 @@ import usersRoutes from './routes/users.js';
 import notificationsRoutes from './routes/notifications.js';
 import hrRoutes from './routes/hr.js';
 import productionMgmtRoutes from './routes/productionMgmt.js';
+import qualityRoutes from './routes/quality.js';
+import itRoutes from './routes/it.js';
 
 dotenv.config();
 
@@ -70,6 +72,8 @@ app.use('/api/users', usersRoutes);
 app.use('/api/notifications', notificationsRoutes);
 app.use('/api/hr', hrRoutes);
 app.use('/api/prod-mgmt', productionMgmtRoutes);
+app.use('/api/quality', qualityRoutes);
+app.use('/api/it', itRoutes);
 
 // 404 & Error
 app.use(notFound);

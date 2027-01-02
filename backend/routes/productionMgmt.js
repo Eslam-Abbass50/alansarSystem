@@ -7,11 +7,13 @@ import { ArchiveOrder } from '../models/ArchiveOrder.js';
 import { FilmSpec } from '../models/FilmSpec.js';
 import { PrintLamSpec } from '../models/PrintLamSpec.js';
 import { FinishingSpec } from '../models/FinishingSpec.js';
-import { ProductionOrderState, PROD_STAGES, JOB_TYPES } from '../models/ProductionOrderState.js';
+import { ProductionOrderState, PROD_STAGES, JOB_TYPES, OUTPUT_TYPES } from '../models/ProductionOrderState.js';
 import { ProductionShiftEntry } from '../models/ProductionShiftEntry.js';
 import { StageHandover } from '../models/StageHandover.js';
 import { wastePercentage } from '../utils/calculations.js';
 import {
+  autoEnrollArchiveInProduction,
+  autoEnrollOrderInProduction,
   buildStagesArray,
   getDefaultDateRanges,
   inferStagesFromSpecs,
@@ -182,6 +184,8 @@ router.get('/dashboard', requireRole(...VIEW_ROLES), async (req, res, next) => {
       };
     });
 
+    const pendingDecisionOrders = states.filter((o) => o.decision_status === 'PENDING_DECISION');
+
     res.json({
       date: todayStr,
       week_start: weekStartStr,
@@ -202,12 +206,110 @@ router.get('/dashboard', requireRole(...VIEW_ROLES), async (req, res, next) => {
         awaiting_handover_orders: statusCounts.AWAITING_HANDOVER,
         completed_orders: statusCounts.COMPLETED,
         pending_handovers: pendingHandovers,
+        pending_decision_count: pendingDecisionOrders.length,
+        rolls_count: states.filter((o) => o.output_type === 'ROLLS').length,
+        cut_bags_count: states.filter((o) => o.output_type === 'CUT_BAGS').length,
       },
       today: todayAgg,
       week: { ...weekAgg, by_date: dailySeries },
       job_types: jobTypeBreakdown,
-      recent_orders: states.slice(0, 8),
+      pending_decision_orders: pendingDecisionOrders.map((o) => ({ ...o, id: o._id.toString() })),
+      all_orders: states.slice(0, 60).map((o) => ({ ...o, id: o._id.toString() })),
+      recent_orders: states.slice(0, 12).map((o) => ({ ...o, id: o._id.toString() })),
     });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /api/prod-mgmt/sync-recent-orders — مزامنة الأوردرات الجديدة من السنتر والأستاك (بدون تكرار)
+router.post('/sync-recent-orders', requireRole(...ADMIN_PROD_ROLES), async (req, res, next) => {
+  try {
+    const limit = Math.min(Number(req.body?.limit) || 40, 150);
+    const [recentOrders, recentArchives] = await Promise.all([
+      Order.find().sort({ created_at: -1 }).limit(limit),
+      ArchiveOrder.find().sort({ created_at: -1 }).limit(limit),
+    ]);
+
+    let added = 0;
+    for (const o of recentOrders) {
+      const exists = await ProductionOrderState.exists({ order_source: 'ORDER', order_ref_id: o._id });
+      if (!exists) {
+        const [filmSpec, printLamSpec, finishingSpec] = await Promise.all([
+          FilmSpec.findOne({ order_id: o._id }).lean(),
+          PrintLamSpec.findOne({ order_id: o._id }).lean(),
+          FinishingSpec.findOne({ order_id: o._id }).lean(),
+        ]);
+        const created = await autoEnrollOrderInProduction(o, {
+          filmSpec, printLamSpec, finishingSpec, userId: req.user.id,
+        });
+        if (created) added++;
+      }
+    }
+
+    for (const a of recentArchives) {
+      const exists = await ProductionOrderState.exists({ order_source: 'ARCHIVE', order_ref_id: a._id });
+      if (!exists) {
+        const created = await autoEnrollArchiveInProduction(a, { userId: req.user.id });
+        if (created) added++;
+      }
+    }
+
+    res.json({ ok: true, added, scanned: recentOrders.length + recentArchives.length });
+  } catch (err) {
+    next(err);
+  }
+});
+
+// POST /api/prod-mgmt/orders/:stateId/decide — قرار التشغيل وتوجيه المسار للأوردر
+router.post('/orders/:stateId/decide', requireRole(...ADMIN_PROD_ROLES), async (req, res, next) => {
+  try {
+    const state = await ProductionOrderState.findById(req.params.stateId);
+    if (!state) return res.status(404).json({ error: 'الأمر غير موجود' });
+
+    const {
+      required_stages,
+      output_type = 'UNDECIDED',
+      job_type,
+      external_source,
+      external_material,
+      notes,
+    } = req.body;
+
+    const cleanStages = Array.isArray(required_stages)
+      ? required_stages.filter((s, i, arr) => PROD_STAGES.includes(s) && arr.indexOf(s) === i)
+      : [];
+
+    if (cleanStages.length === 0) {
+      return res.status(400).json({ error: 'يرجى تحديد مرحلة تشغيل واحدة على الأقل' });
+    }
+
+    state.required_stages = cleanStages;
+    state.decision_status = 'ROUTED';
+    state.decision_by_name = req.user.full_name || req.user.username;
+    state.decision_at = new Date();
+    if (OUTPUT_TYPES.includes(output_type)) state.output_type = output_type;
+    if (job_type && JOB_TYPES.includes(job_type)) state.job_type = job_type;
+    if (external_source !== undefined) state.external_source = external_source;
+    if (external_material !== undefined) state.external_material = external_material;
+    if (notes !== undefined && String(notes).trim()) state.notes = String(notes).trim();
+    state.updated_by = req.user.id;
+    await state.save();
+
+    const updated = await recalculateOrderState(state._id);
+    const firstStageLabel = STAGE_LABELS_AR[cleanStages[0]] || cleanStages[0];
+
+    await notifyAll({
+      user: req.user,
+      category: 'PRODUCTION',
+      action: 'STATUS',
+      title: `قرار تشغيل وتوجيه الأمر #${state.order_code} إلى ${firstStageLabel}`,
+      message: `${cleanStages.map((s) => STAGE_LABELS_AR[s]).join(' ← ')}${state.output_type === 'ROLLS' ? ' • رولات تامة' : state.output_type === 'CUT_BAGS' ? ' • تقطيع' : ''}`,
+      target_path: `/prod-mgmt/${cleanStages[0].toLowerCase()}`,
+      allowed_roles: VIEW_ROLES,
+    });
+
+    res.json(updated);
   } catch (err) {
     next(err);
   }
@@ -640,7 +742,9 @@ router.get('/stage/:stageKey', requireRole(...VIEW_ROLES), async (req, res, next
         material_type: s.material_type || s.external_material,
         specs_summary: s.specs_summary,
         job_type: s.job_type,
+        output_type: s.output_type,
         external_source: s.external_source,
+        external_material: s.external_material,
         ordered_qty_kg: s.ordered_qty_kg,
         input_qty_kg: st.input_qty_kg || 0,
         produced_qty_kg: st.produced_qty_kg || 0,
@@ -663,6 +767,21 @@ router.get('/stage/:stageKey', requireRole(...VIEW_ROLES), async (req, res, next
 
     const todayAgg = aggregateEntries(stageWeekEntries.filter((e) => e.production_date === todayStr));
     const weekAgg = aggregateEntries(stageWeekEntries);
+    const dailySeries = fillDailySeries(weekStartStr, weekEndStr, weekAgg.by_date).map((d) => {
+      const dayEntries = stageWeekEntries.filter((e) => e.production_date === d.date);
+      const uniqueOrders = new Set(dayEntries.map((e) => String(e.state_id))).size;
+      const s1w = round2(dayEntries.filter((e) => e.shift_number === 1).reduce((s, e) => s + (Number(e.waste_qty_kg) || 0), 0));
+      const s2w = round2(dayEntries.filter((e) => e.shift_number === 2).reduce((s, e) => s + (Number(e.waste_qty_kg) || 0), 0));
+      const s3w = round2(dayEntries.filter((e) => e.shift_number === 3).reduce((s, e) => s + (Number(e.waste_qty_kg) || 0), 0));
+      return {
+        ...d,
+        shift1_waste: s1w,
+        shift2_waste: s2w,
+        shift3_waste: s3w,
+        waste_pct: round2(wastePercentage(d.waste_kg, d.produced_kg)),
+        orders_count: uniqueOrders,
+      };
+    });
 
     res.json({
       stage: stageKey,
@@ -670,6 +789,7 @@ router.get('/stage/:stageKey', requireRole(...VIEW_ROLES), async (req, res, next
       date: todayStr,
       week_start: weekStartStr,
       week_end: weekEndStr,
+      daily_waste: dailySeries,
       kpis: {
         orders_count: rows.length,
         in_progress_count: rows.filter((r) => r.stage_status === 'IN_PROGRESS').length,
@@ -971,6 +1091,18 @@ router.post('/handovers', requireRole(...ENTRY_ROLES), async (req, res, next) =>
           error: `الكمية المرسلة (${sentQty} كجم) تتجاوز الكمية الجاهزة للتسليم من المرحلة (${maxSendable} كجم)`,
         });
       }
+    }
+
+    // If routing dynamically to a production stage not yet listed in required_stages, add it cleanly
+    if (PROD_STAGES.includes(to_stage) && !state.required_stages.includes(to_stage)) {
+      const fromIdx = state.required_stages.indexOf(from_stage);
+      if (fromIdx >= 0) {
+        state.required_stages.splice(fromIdx + 1, 0, to_stage);
+      } else {
+        state.required_stages.push(to_stage);
+      }
+      state.decision_status = 'ROUTED';
+      await state.save();
     }
 
     const handover = await StageHandover.create({

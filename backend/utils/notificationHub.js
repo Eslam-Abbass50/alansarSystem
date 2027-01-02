@@ -10,6 +10,7 @@ const ROLE_LABELS = {
   HR_MANAGER: 'مسؤول الموارد البشرية (HR)',
   STAGE_SUPERVISOR: 'مسؤول المرحلة',
   SHIFT_SUPERVISOR: 'مسؤول الوردية',
+  IT_MANAGER: 'مسؤول تكنولوجيا المعلومات (IT)',
   WAREHOUSE: 'مدير المخزن',
   OPERATOR: 'مشغل',
   SALES: 'مبيعات',

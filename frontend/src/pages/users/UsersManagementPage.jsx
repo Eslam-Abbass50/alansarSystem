@@ -14,6 +14,7 @@ const ASSIGNABLE_ROLES = [
   { value: 'HR_MANAGER', label: 'مسؤول الموارد البشرية (الموظفين + البصمة + الإجازات + الرواتب)' },
   { value: 'STAGE_SUPERVISOR', label: 'مسؤول المرحلة (تسجيل إنتاج وهالك وتسليم المرحلة)' },
   { value: 'SHIFT_SUPERVISOR', label: 'مسؤول الوردية (تسجيل إنتاج وهالك الوردية)' },
+  { value: 'IT_MANAGER', label: 'مسؤول IT والصيانة (الأصول + الأعطال + الصيانة + النسخ الاحتياطي)' },
 ];
 
 export default function UsersManagementPage() {
@@ -84,7 +85,7 @@ export default function UsersManagementPage() {
 
       {/* Role Legend Cards */}
       <div className="grid-4 mb-4 stagger-grid">
-        {['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'WAREHOUSE_MANAGER', 'HR_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR'].map((rk) => {
+        {['FACTORY_GM', 'PRODUCTION_MANAGER', 'QUALITY_MANAGER', 'WAREHOUSE_MANAGER', 'HR_MANAGER', 'IT_MANAGER', 'STAGE_SUPERVISOR', 'SHIFT_SUPERVISOR'].map((rk) => {
           const meta = ROLE_META[rk];
           return (
             <div key={rk} className="card" style={{ borderTop: `4px solid ${meta.badgeColor}` }}>

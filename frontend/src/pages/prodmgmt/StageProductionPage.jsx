@@ -14,6 +14,7 @@ import { fmtKg, getStageLabel, JobTypeBadge, ProdStatusBadge, SHIFTS, STAGE_MAP 
 import ShiftEntryModal from './ShiftEntryModal.jsx';
 import HandoverModal from './HandoverModal.jsx';
 import EnrollOrderModal from './EnrollOrderModal.jsx';
+import RouteDecisionModal from './RouteDecisionModal.jsx';
 
 export default function StageProductionPage({ stageKey }) {
   const { user } = useAuth();
@@ -34,6 +35,7 @@ export default function StageProductionPage({ stageKey }) {
   const [entryModal, setEntryModal] = useState({ open: false, orderRow: null, editingEntry: null });
   const [handoverModal, setHandoverModal] = useState({ open: false, mode: 'SEND', orderRow: null, handover: null });
   const [enrollOpen, setEnrollOpen] = useState(false);
+  const [routeTarget, setRouteTarget] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [deleting, setDeleting] = useState(false);
   const [auditEntry, setAuditEntry] = useState(null);
@@ -126,6 +128,53 @@ export default function StageProductionPage({ stageKey }) {
         <StatCard label="إجمالي المتبقي بالمرحلة" value={Math.round(k.total_remaining_kg || 0)} suffix=" كجم" accent="warning" icon={<Icons.Clock size={20} />} hint={`تحت التشغيل: ${k.in_progress_count || 0}`} />
         <StatCard label="أوردرات مكتملة بالمرحلة" value={k.completed_count || 0} accent="success" icon={<Icons.CheckCircle size={20} />} hint={`بانتظار تسليم: ${k.awaiting_handover_count || 0}`} />
         <StatCard label="إجمالي الهالك بالمرحلة" value={Number(k.total_waste_kg || 0)} decimals={1} suffix=" كجم" accent="danger" icon={<Icons.Recycle size={20} />} hint={`لم يبدأ: ${k.not_started_count || 0}`} />
+      </div>
+
+      {/* Daily Waste Summary at the TOP of EVERY Department */}
+      <div className="card mb-4" style={{ borderRight: '4px solid #dc2626', padding: 0, overflow: 'hidden' }}>
+        <div className="flex-between" style={{ padding: '12px 18px', borderBottom: '1px solid var(--border)', background: 'var(--bg-subtle)' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <Icons.Recycle size={17} style={{ color: '#dc2626' }} />
+            <strong style={{ fontSize: 14 }}>إجمالي الهالك لكل يوم — {stageMeta.label}</strong>
+          </div>
+          <span className="badge badge-HOLD tabular-nums">
+            هالك اليوم: {fmtKg(k.today_waste_kg)} كجم • هالك الأسبوع: {fmtKg(k.week_waste_kg)} كجم
+          </span>
+        </div>
+        <div className="table-container" style={{ border: 'none', boxShadow: 'none', borderRadius: 0 }}>
+          <table style={{ minWidth: 520 }}>
+            <thead>
+              <tr>
+                <th>التاريخ</th>
+                <th>عدد الأوردرات</th>
+                <th>إنتاج سليم (كجم)</th>
+                <th>هالك وردية 1</th>
+                <th>هالك وردية 2</th>
+                <th>هالك وردية 3</th>
+                <th>إجمالي هالك اليوم</th>
+                <th>نسبة الهالك</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(data?.daily_waste || []).slice().reverse().map((dw) => (
+                <tr key={dw.date} style={{ background: dw.date === data?.date ? 'rgba(239, 68, 68, 0.05)' : undefined }}>
+                  <td className="tabular-nums" style={{ fontWeight: dw.date === data?.date ? 800 : 600 }}>
+                    {dw.date} {dw.date === data?.date ? <span className="badge badge-BRAND" style={{ fontSize: 10, padding: '1px 6px' }}>اليوم</span> : null}
+                  </td>
+                  <td className="tabular-nums">{dw.orders_count || 0}</td>
+                  <td className="tabular-nums" style={{ color: 'var(--success)', fontWeight: 700 }}>{fmtKg(dw.produced_kg)} كجم</td>
+                  <td className="tabular-nums">{fmtKg(dw.shift1_waste)}</td>
+                  <td className="tabular-nums">{fmtKg(dw.shift2_waste)}</td>
+                  <td className="tabular-nums">{fmtKg(dw.shift3_waste)}</td>
+                  <td className="tabular-nums" style={{ color: dw.waste_kg > 0 ? 'var(--danger)' : 'var(--text-muted)', fontWeight: 800 }}>
+                    {fmtKg(dw.waste_kg)} كجم
+                  </td>
+                  <td className="tabular-nums">{dw.waste_pct || 0}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Shift 1 / 2 / 3 Today Summary Bar */}
@@ -306,14 +355,24 @@ export default function StageProductionPage({ stageKey }) {
                         </>
                       )}
                       {canAdmin && (
-                        <button
-                          type="button"
-                          className={row.is_manually_completed ? 'btn-secondary btn-icon' : 'btn-success btn-icon'}
-                          onClick={() => toggleManualComplete(row)}
-                          title={row.is_manually_completed ? 'إعادة فتح المرحلة' : 'اعتماد انتهاء المرحلة'}
-                        >
-                          <Icons.CheckCircle size={14} />
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            className="btn-secondary btn-icon"
+                            onClick={() => setRouteTarget(row)}
+                            title="تعديل مسار التشغيل"
+                          >
+                            <Icons.Sliders size={14} />
+                          </button>
+                          <button
+                            type="button"
+                            className={row.is_manually_completed ? 'btn-secondary btn-icon' : 'btn-success btn-icon'}
+                            onClick={() => toggleManualComplete(row)}
+                            title={row.is_manually_completed ? 'إعادة فتح المرحلة' : 'اعتماد انتهاء المرحلة'}
+                          >
+                            <Icons.CheckCircle size={14} />
+                          </button>
+                        </>
                       )}
                     </div>
                   </td>
@@ -416,6 +475,13 @@ export default function StageProductionPage({ stageKey }) {
       />
 
       <EnrollOrderModal isOpen={enrollOpen} onClose={() => setEnrollOpen(false)} onSuccess={load} />
+
+      <RouteDecisionModal
+        isOpen={Boolean(routeTarget)}
+        onClose={() => setRouteTarget(null)}
+        onSuccess={load}
+        orderState={routeTarget}
+      />
 
       <ConfirmDeleteModal
         isOpen={Boolean(deleteTarget)}

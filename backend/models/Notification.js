@@ -8,7 +8,7 @@ const notificationSchema = new mongoose.Schema(
     actor_role_label: { type: String, default: '' },
     category: {
       type: String,
-      enum: ['ORDER', 'RECIPE', 'PLAN', 'DEPARTMENT', 'PRODUCTION', 'WASTE', 'ARCHIVE', 'CUSTOMER', 'IMPORT', 'USER', 'HR', 'SYSTEM'],
+      enum: ['ORDER', 'RECIPE', 'PLAN', 'DEPARTMENT', 'PRODUCTION', 'QUALITY', 'IT', 'WASTE', 'ARCHIVE', 'CUSTOMER', 'IMPORT', 'USER', 'HR', 'SYSTEM'],
       default: 'SYSTEM',
     },
     action: { type: String, default: 'UPDATE' }, // CREATE | UPDATE | DELETE | STATUS | SYNC | IMPORT

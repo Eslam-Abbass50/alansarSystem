@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { ArchiveOrder } from '../models/ArchiveOrder.js';
 import { auth, requireRole } from '../middleware/auth.js';
 import { notifyAll } from '../utils/notificationHub.js';
+import { autoEnrollArchiveInProduction } from '../utils/productionEngine.js';
 
 const router = Router();
 router.use(auth);
@@ -177,6 +178,9 @@ router.post('/create', async (req, res, next) => {
       source_file: 'MANUAL_NEW',
     });
 
+    // إدراج أمر الأستاك/الأرشيف الجديد تلقائياً في مديول الإنتاج (بانتظار قرار التشغيل)
+    await autoEnrollArchiveInProduction(newOrder, { userId: req.user.id });
+
     await notifyAll({
       user: req.user,
       category: 'ARCHIVE',
@@ -207,8 +211,8 @@ router.get('/:year/:orderNumber', async (req, res, next) => {
   }
 });
 
-// PUT /api/archive/:year/:orderNumber — تعديل أمر أرشيف
-router.put('/:year/:orderNumber', requireRole('FACTORY_GM', 'ADMIN', 'PRODUCTION_MANAGER', 'PLANNER'), async (req, res, next) => {
+// PUT /api/archive/:year/:orderNumber — تعديل أمر أرشيف (متاح للمدير العام والإنتاج والجودة)
+router.put('/:year/:orderNumber', requireRole('FACTORY_GM', 'ADMIN', 'PRODUCTION_MANAGER', 'PLANNER', 'QUALITY_MANAGER'), async (req, res, next) => {
   try {
     const updated = await ArchiveOrder.findOneAndUpdate(
       {

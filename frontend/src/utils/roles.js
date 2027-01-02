@@ -41,6 +41,11 @@ export const ROLE_META = {
     badgeColor: '#0d9488',
     description: 'تسجيل إنتاج وهالك الورديات الثلاث ومتابعة الأوردرات الجارية',
   },
+  IT_MANAGER: {
+    label: 'مسؤول تكنولوجيا المعلومات والصيانة (IT)',
+    badgeColor: '#4f46e5',
+    description: 'إدارة أجهزة وأصول IT، الدعم الفني والأعطال، الصيانة الدورية، النسخ الاحتياطي وأمان الشبكة',
+  },
 };
 
 export function normalizeRole(role) {
@@ -62,7 +67,7 @@ export function isFactoryGM(user) {
 
 export function canManageOrders(user) {
   const r = normalizeRole(user?.role);
-  return r === 'FACTORY_GM' || r === 'PRODUCTION_MANAGER';
+  return r === 'FACTORY_GM' || r === 'PRODUCTION_MANAGER' || r === 'QUALITY_MANAGER';
 }
 
 export function canAccessPath(user, path) {
@@ -73,6 +78,7 @@ export function canAccessPath(user, path) {
     PRODUCTION_MANAGER: [
       '/',
       '/prod-mgmt',
+      '/quality',
       '/center',
       '/orders',
       '/departments',
@@ -84,6 +90,7 @@ export function canAccessPath(user, path) {
     ],
     QUALITY_MANAGER: [
       '/',
+      '/quality',
       '/prod-mgmt',
       '/center',
       '/orders',
@@ -115,6 +122,13 @@ export function canAccessPath(user, path) {
       '/',
       '/prod-mgmt',
       '/departments',
+      '/developer',
+    ],
+    IT_MANAGER: [
+      '/',
+      '/it',
+      '/users',
+      '/calculators',
       '/developer',
     ],
     HR_MANAGER: [

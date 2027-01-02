@@ -16,6 +16,7 @@ export default function HandoverModal({
 }) {
   const { showToast } = useToast();
   const [qty, setQty] = useState('');
+  const [targetStage, setTargetStage] = useState('SLITTER');
   const [shiftNumber, setShiftNumber] = useState(1);
   const [transferDate, setTransferDate] = useState(todayIso());
   const [notes, setNotes] = useState('');
@@ -32,9 +33,11 @@ export default function HandoverModal({
       setQty(String(handover.sent_qty_kg || ''));
     } else if (mode === 'SEND' && orderRow) {
       setQty(String(orderRow.awaiting_transfer_qty_kg > 0 ? orderRow.awaiting_transfer_qty_kg : ''));
+      const defaultNext = toStage || orderRow.next_stage || (fromStage === 'LAMINATION' ? 'SLITTER' : 'WAREHOUSE');
+      setTargetStage(defaultNext);
     }
     setTransferDate(todayIso());
-  }, [isOpen, mode, handover, orderRow]);
+  }, [isOpen, mode, handover, orderRow, toStage, fromStage]);
 
   if (!isOpen) return null;
 
@@ -59,7 +62,7 @@ export default function HandoverModal({
         const res = await api.post('/prod-mgmt/handovers', {
           state_id: orderRow.state_id,
           from_stage: fromStage,
-          to_stage: toStage || orderRow.next_stage || 'WAREHOUSE',
+          to_stage: targetStage,
           sent_qty_kg: Number(qty) || 0,
           transfer_date: transferDate,
           shift_number: Number(shiftNumber),
@@ -69,7 +72,7 @@ export default function HandoverModal({
         if (res.data?.duplicate) {
           showToast('تم منع تكرار حركة التسليم تلقائياً', 'info');
         } else {
-          showToast(`تم إرسال ${fmtKg(qty)} كجم من ${getStageLabel(fromStage)} إلى ${getStageLabel(toStage || orderRow.next_stage)}`);
+          showToast(`تم إرسال ${fmtKg(qty)} كجم من ${getStageLabel(fromStage)} إلى ${getStageLabel(targetStage)}`);
         }
       }
       onSuccess?.();
@@ -145,12 +148,23 @@ export default function HandoverModal({
             {mode === 'SEND' && (
               <>
                 <div className="form-group" style={{ marginBottom: 0 }}>
+                  <label>الوجهة (المرحلة التالية)</label>
+                  <select value={targetStage} onChange={(e) => setTargetStage(e.target.value)}>
+                    <option value="PRINT">قسم الطباعة</option>
+                    <option value="LAMINATION">قسم التبطين</option>
+                    <option value="SLITTER">قسم السليتر (الأكثر شيوعاً بعد التبطين)</option>
+                    <option value="CUTTING">قسم التقطيع (أكياس)</option>
+                    <option value="WAREHOUSE">المخزن (منتج تام — رولات)</option>
+                    <option value="EXTERNAL">تشغيل خارجي</option>
+                  </select>
+                </div>
+                <div className="form-group" style={{ marginBottom: 0 }}>
                   <label>الوردية</label>
                   <select value={shiftNumber} onChange={(e) => setShiftNumber(Number(e.target.value))}>
                     {SHIFTS.map((s) => <option key={s.number} value={s.number}>{s.label}</option>)}
                   </select>
                 </div>
-                <div className="form-group col-span-2" style={{ marginBottom: 0 }}>
+                <div className="form-group" style={{ marginBottom: 0 }}>
                   <label>تاريخ التسليم</label>
                   <input type="date" value={transferDate} onChange={(e) => setTransferDate(e.target.value)} />
                 </div>

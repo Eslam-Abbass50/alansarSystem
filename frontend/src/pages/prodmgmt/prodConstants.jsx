@@ -11,6 +11,7 @@ export const PROD_STAGES = [
 export const STAGE_MAP = Object.fromEntries(PROD_STAGES.map((s) => [s.key, s]));
 
 export function getStageLabel(key) {
+  if (key === 'PENDING_DECISION') return 'بانتظار قرار التشغيل';
   if (key === 'WAREHOUSE') return 'المخزن';
   if (key === 'EXTERNAL') return 'تشغيل خارجي';
   if (key === 'DONE') return 'مكتمل بالكامل';

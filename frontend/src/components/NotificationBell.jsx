@@ -12,6 +12,8 @@ const CATEGORY_META = {
   PLAN: { label: 'خطة الفيلم', color: '#0891b2' },
   DEPARTMENT: { label: 'الأقسام والمخزن', color: '#059669' },
   PRODUCTION: { label: 'إدارة الإنتاج', color: '#1d4ed8' },
+  QUALITY: { label: 'الجودة وخطة الطباعة', color: '#059669' },
+  IT: { label: 'تكنولوجيا المعلومات والصيانة', color: '#4f46e5' },
   WASTE: { label: 'الهالك', color: '#dc2626' },
   ARCHIVE: { label: 'الأرشيف', color: '#475569' },
   CUSTOMER: { label: 'العملاء', color: '#0284c7' },

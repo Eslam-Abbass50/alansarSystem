@@ -7,6 +7,7 @@ import { ProductionLog } from '../models/ProductionLog.js';
 import { ArchiveOrder } from '../models/ArchiveOrder.js';
 import { auth, requireRole } from '../middleware/auth.js';
 import { notifyAll } from '../utils/notificationHub.js';
+import { autoEnrollOrderInProduction } from '../utils/productionEngine.js';
 import {
   bagWeightGrams,
   reverseThicknessMicron,
@@ -153,9 +154,20 @@ router.post('/', async (req, res, next) => {
 
     const created = await Order.create({ ...order, prepared_by: req.user.id });
 
-    if (film_spec) await FilmSpec.create({ ...film_spec, order_id: created._id });
-    if (print_lam_spec) await PrintLamSpec.create({ ...print_lam_spec, order_id: created._id });
-    if (finishing_spec) await FinishingSpec.create({ ...finishing_spec, order_id: created._id });
+    let filmDoc = null;
+    let printLamDoc = null;
+    let finDoc = null;
+    if (film_spec) filmDoc = await FilmSpec.create({ ...film_spec, order_id: created._id });
+    if (print_lam_spec) printLamDoc = await PrintLamSpec.create({ ...print_lam_spec, order_id: created._id });
+    if (finishing_spec) finDoc = await FinishingSpec.create({ ...finishing_spec, order_id: created._id });
+
+    // إدراج الأوردر الجديد تلقائياً في مديول الإنتاج (بانتظار قرار التشغيل)
+    await autoEnrollOrderInProduction(created, {
+      filmSpec: filmDoc,
+      printLamSpec: printLamDoc,
+      finishingSpec: finDoc,
+      userId: req.user.id,
+    });
 
     await notifyAll({
       user: req.user,
@@ -173,8 +185,8 @@ router.post('/', async (req, res, next) => {
   }
 });
 
-// PUT /api/orders/:id (تحديث كامل للأمر والمواصفات وصرف المخزن)
-router.put('/:id', requireRole('FACTORY_GM', 'ADMIN', 'PRODUCTION_MANAGER', 'PLANNER'), async (req, res, next) => {
+// PUT /api/orders/:id (تحديث كامل للأمر والمواصفات وصرف المخزن — متاح للمدير العام والإنتاج والجودة)
+router.put('/:id', requireRole('FACTORY_GM', 'ADMIN', 'PRODUCTION_MANAGER', 'PLANNER', 'QUALITY_MANAGER'), async (req, res, next) => {
   try {
     const { order, film_spec, print_lam_spec, finishing_spec } = req.body;
     const existing = await Order.findById(req.params.id);
